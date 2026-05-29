@@ -1,0 +1,1271 @@
+/* =========================================================== */
+/* ========== ВЕРТИКАЛЬНЫЕ ЛИНИИ ========== */
+/* =========================================================== */
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    max-width: 1600px;
+    margin: 0 auto;
+    background-color: #e0e0e0; /* Серый фон */
+}
+
+/* Навигация — слева от левой линии */
+.navigation {
+    position: fixed;
+    top: 140px;
+    left: calc(50% - 333px);
+    transform: translateX(-100%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 3;
+    padding-right: 20px;           /* Отступ от линии */
+}
+
+/* Кнопка "Назад" */
+#back-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#back-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+/* Активное состояние */
+.nav-btn.active {
+    font-weight: bold;
+}
+/* =========================================================== */
+/* ========== КНОПКИ НАВИГАЦИИ ========== */
+/* =========================================================== */
+
+/* Кнопка "Список судей" */
+.nav-btn[data-page="judges"] {
+    width: 142px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* "Список судей" — активна (открыта) */
+.nav-btn[data-page="judges"].active {
+    background-color: #000744;
+    color: #FFFFFF;
+}
+
+/* "Список судей" — неактивна */
+.nav-btn[data-page="judges"]:not(.active) {
+    background-color: #FFFFFF;
+    color: #000744;
+}
+
+/* Кнопка "Состав судейской коллегии" */
+.nav-btn[data-page="other"] {
+    width: 263px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* "Состав судейской коллегии" — активна (открыта) */
+.nav-btn[data-page="other"].active {
+    background-color: #000744;
+    color: #FFFFFF;
+}
+
+/* "Состав судейской коллегии" — неактивна */
+.nav-btn[data-page="other"]:not(.active) {
+    background-color: #FFFFFF;
+    color: #000744;
+}
+
+
+/* Основной контейнер */
+.main-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    min-height: calc(100vh - 160px);  /* Минус header и footer */
+    margin-top: 100px;                /* Отступ под header */
+    margin-bottom: 100px;             /* Отступ над footer */
+}
+
+/* Центральная часть */
+.center-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: transparent;
+}
+
+/* Группа коллегии */
+.group-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    padding: 5px 0;
+    user-select: none;
+}
+
+.group-header:hover {
+    opacity: 0.8;
+}
+
+.group-title {
+    font-size: 14px;                /* ← РАЗМЕР ТЕКСТА ЗАГОЛОВКА */
+    font-weight: bold;
+    color: #000744;                 /* ← ЦВЕТ ТЕКСТА */
+    margin: 0;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #000744;  /* ← ЦВЕТ ЛИНИИ */
+    flex: 1;
+}
+
+.collapse-icon {
+    width: 13px;                    /* ← ШИРИНА ИКОНКИ */
+    height: 21px;                    /* ← ВЫСОТА ИКОНКИ */
+    margin-left: 15px;
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.collapse-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.group-container.collapsed .collapse-icon {
+    transform: rotate(-90deg);
+}
+
+.group-container.collapsed .group-entries {
+    display: none;
+}
+
+.group-entries {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 50px;
+}
+
+/* =========================================================== */
+/* ========== ФИЛЬТРЫ И КНОПКА ДОБАВИТЬ ========== */
+/* =========================================================== */
+
+.right-section {
+    position: fixed;
+    top: 140px;
+    left: calc(50% + 333px + 40px);   /* Правая линия + 40px */
+    width: 264px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;                        /* Расстояние между фильтрами */
+    z-index: 3;
+}
+
+/* Кнопка "Добавить" */
+.add-button {
+    width: 264px;
+    height: 48px;
+    padding: 0;
+    background-color: #00B509;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;              /* 40px всего: 15px gap + 25px = 40px */
+}
+
+.add-button:hover {
+    background-color: #009A07;
+}
+
+/* Выпадающие списки */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+/* Кнопки фильтров */
+.dropbtn {
+    width: 264px;
+    height: 40px;
+    padding: 0 15px;
+    background-color: #FFFFFF;
+    color: #000744;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.dropbtn:hover {
+    background-color: #F5F5F5;
+}
+
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 280px;
+    max-height: 400px;
+    overflow-y: auto;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000;
+    border-radius: 5px;
+    width: 100%;
+    right: 0;
+}
+
+.dropdown-content .category-header {
+    background-color: #e0e0e0;
+    padding: 8px 16px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #333;
+    border-bottom: 1px solid #ccc;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 10px 16px 10px 24px;
+    text-decoration: none;
+    display: block;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-content a:hover {
+    background-color: #ddd;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Кнопка "Сбросить фильтры" */
+.reset-filters {
+    width: 264px;
+    height: 40px;
+    padding: 0;
+    background-color: #000744;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;                  /* Доводит до 20px с gap */
+}
+
+.reset-filters:hover {
+    background-color: #1a1a6e;
+}
+
+.filter-badge {
+    font-size: 12px;
+    margin-left: 5px;
+    background-color: rgba(255,255,255,0.3);
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+/* Карточка записи */
+.entry-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #000744;
+    border: 1px solid #ffffff;
+    border-radius: 1px;
+    padding: 0 15px;
+    width: 100%;
+    height: 55px;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.entry-card:hover {
+    background-color: #000744cb;
+    border-color: #000744;
+}
+
+.entry-card .fio {
+    font-weight: 500;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 350px;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 0 5px;
+    color: #ffffff;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.8;
+}
+
+.delete-btn:hover {
+    color: #ff6666;
+    opacity: 1;
+}
+
+/* =========================================================== */
+/* ========== ФОРМА (ОВЕРЛЕЙ) ========== */
+/* =========================================================== */
+
+.form-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-overlay.visible {
+    display: flex;
+}
+
+.form-container {
+    width: 666px;
+    height: 675px;
+    background-color: #FFFFFF;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    padding: 30px 20px 20px 17px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow-y: visible;
+}
+@media (max-height: 800px) {
+    .form-container {
+        overflow-y: auto;
+    }
+}
+/* Заголовок */
+.form-title {
+    font-size: 16px;
+    color: #000744;
+    text-align: center;
+    margin: 0 0 19px 0;
+    font-weight: bold;
+}
+
+/* Лейблы */
+.form-label {
+    font-size: 14px;
+    color: #000744;
+    margin: 0 0 5px 0;
+    display: block;
+    font-weight: normal;
+}
+
+/* Поля ввода */
+.form-input {
+    width: 626px;
+    height: 37px;
+    padding: 0 15px;
+    background-color: #FFFFFF;
+    color: #000744;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.form-input::placeholder {
+    color: #000744;
+    opacity: 0.6;
+    font-size: 14px;
+}
+
+/* Селекты */
+.form-select {
+    appearance: none;
+    padding-right: 35px;
+    cursor: pointer;
+}
+
+.form-select option {
+    color: #000744;
+}
+
+/* Обёртка для поля с иконкой */
+.form-input-wrapper {
+    position: relative;
+    width: 626px;
+    height: 37px;
+    margin-bottom: 15px;
+}
+
+.form-input-wrapper .form-input {
+    width: 100%;
+    height: 100%;
+    margin-bottom: 0;
+}
+
+.form-input--with-icon {
+    padding-right: 35px;
+}
+/* Иконка календаря — кликабельная */
+.form-input-icon--calendar {
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 2;
+}
+/* Иконка внутри поля */
+.form-input-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-input-icon img {
+    width: 8px;
+    height: 14px;
+    object-fit: contain;
+}
+
+.form-input-icon--calendar {
+    width: 18px;
+    height: 20px;
+}
+
+.form-input-icon--calendar img {
+    width: 18px;
+    height: 20px;
+}
+
+/* Отступы между полями */
+.form-input {
+    margin-bottom: 15px;
+}
+
+/* Строка с двумя колонками */
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.form-col {
+    flex: 1;
+}
+
+.form-col .form-input-wrapper {
+    width: 100%;
+}
+
+.form-col .form-input {
+    width: 100%;
+}
+
+/* Кнопки */
+.form-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.save-btn {
+    width: 142px;
+    height: 37px;
+    padding: 0;
+    background-color: #00B509;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.save-btn:hover {
+    background-color: #009A07;
+}
+
+.cancel-btn {
+    width: 142px;
+    height: 37px;
+    padding: 0;
+    background-color: #FFFFFF;
+    color: #000744;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cancel-btn:hover {
+    background-color: #F5F5F5;
+}
+
+/* Ошибка */
+.error-message {
+    color: #f44336;
+    font-size: 13px;
+    text-align: center;
+    display: none;
+    margin-top: 10px;
+}
+
+.row-fields {
+    display: flex;
+    gap: 15px;
+}
+
+.row-fields .form-group {
+    flex: 1;
+}
+
+/* Страницы */
+.page {
+    display: block;
+}
+
+#judges-page {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Полноценный лист А4 - УВЕЛИЧЕННЫЙ ТЕКСТ */
+/* Полноценный лист А4 */
+#other-page {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    width: 595px;
+    min-height: 842px;
+    margin: 0 auto;
+    padding: 10mm 8mm;
+    background-color: white;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    border: 1px solid #999;
+    box-sizing: border-box;
+    overflow: hidden;                /* Убираем ползунки */
+}
+
+/* Контейнеры таблиц внутри листа */
+#other-page .table-container {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 6px 8px;
+    border-radius: 2px;
+    background-color: white;
+    page-break-inside: avoid;
+}
+/* Заголовки таблиц */
+#other-page .table-title {
+    font-size: 11px;
+    margin-top: 0;
+    margin-bottom: 6px;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* Таблицы */
+#other-page #main-referee-table,
+#other-page #referee-table,
+#other-page #support-table {
+    font-size: 9px;
+    border-spacing: 2px 0;
+    width: 100%;
+    table-layout: fixed;
+    border: none;
+}
+
+/* Ячейки таблиц */
+#other-page #main-referee-table td,
+#other-page #referee-table td,
+#other-page #support-table td {
+    padding: 2px 3px;
+    font-size: 8px;
+    line-height: 1.2;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    vertical-align: top;
+    border: none;
+}
+
+
+
+/*//////////////////////////////////////////////////////////////////////////////////////////////////////////////*/
+
+/* Главная судейская коллегия */
+#other-page .table-container:has(#main-referee-table) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 6px 8px;
+}
+
+#other-page .table-container:has(#main-referee-table) .table-title {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+#other-page #main-referee-table {
+    margin-left: 0;
+    margin-right: auto;
+    width: 100%;
+    max-width: 100%;
+}
+#other-page #main-referee-table td:nth-child(1) { width: 26%; }
+#other-page #main-referee-table td:nth-child(2) { width: 20%; font-weight: bold; }
+#other-page #main-referee-table td:nth-child(3) { width: 8%; }
+#other-page #main-referee-table td:nth-child(4) { width: 28%; }
+#other-page #main-referee-table td:nth-child(5) { width: 18%; }
+/*///////////////////////////////////////////////////////////////////////////////////////////////////////////////////*/
+/* Рефери и боковые судьи */
+#other-page .table-container:has(#referee-table) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 6px 8px;
+}
+
+#other-page .table-container:has(#referee-table) .table-title {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+#other-page #referee-table {
+    margin-left: 0;
+    margin-right: auto;
+    width: 100%;
+    max-width: 100%;
+}
+
+#other-page #referee-table td:nth-child(1) { width: 4%; text-align: center; }
+#other-page #referee-table td:nth-child(2) { width: 18%; font-weight: bold; }
+#other-page #referee-table td:nth-child(3) { width: 7%; }
+#other-page #referee-table td:nth-child(4) { width: 46%; }
+#other-page #referee-table td:nth-child(5) { width: 25%; }
+/*///////////////////////////////////////////////////////////////////////////////////////////////////////////*/
+/* Вспомогательный аппарат */
+#other-page .table-container:has(#support-table) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 6px 8px;
+}
+
+#other-page .table-container:has(#support-table) .table-title {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+#other-page #support-table {
+    margin-left: 0;
+    margin-right: auto;
+    width: 100%;
+    max-width: 100%;
+}
+
+#other-page #support-table td:nth-child(1) { width: 35%; }
+#other-page #support-table td:nth-child(2) { width: 30%; font-weight: bold; }
+#other-page #support-table td:nth-child(3) { width: 35%; }
+
+/* Для печати */
+@media print {
+    body {
+        background-color: white;
+    }
+    
+    #other-page {
+        width: 595px;
+        height: 842px;
+        box-shadow: none;
+        border: none;
+        margin: 0;
+        padding: 20px 25px;
+
+    }
+    
+    .navigation,
+    .right-section,
+    .form-overlay,
+    .add-button,
+    .dropdown,
+    .reset-filters {
+        display: none !important;
+    }
+    
+    .main-layout {
+        margin-top: 0;
+        display: block;
+    }
+    
+    /* Для печати тоже увеличиваем текст */
+    #other-page .table-title {
+        font-size: 14px;
+    }
+    
+    #other-page #main-referee-table,
+    #other-page #referee-table,
+    #other-page #support-table {
+        font-size: 10px;
+    }
+    
+    #other-page #main-referee-table td,
+    #other-page #referee-table td,
+    #other-page #support-table td {
+        font-size: 9px;
+        padding: 2px 4px;
+    }
+}
+
+/* Адаптация для маленьких экранов */
+@media (max-width: 220mm) {
+    #other-page {
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+    }
+}
+
+/* Общие стили для таблиц (для страницы судей) */
+.table-container {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    width: 100%;
+    max-width: 1200px;
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+.table-title {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #333;
+    text-decoration: underline;
+    font-size: 16px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    border: 1px solid black;
+}
+
+.data-table td {
+    border: 1px solid black;
+    padding: 8px 10px;
+    color: #333;
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+
+/* =========================================================== */
+/* ========== HEADER (ДЛЯ MUSOR2) ========== */
+/* =========================================================== */
+
+.header {
+    width: 100%;
+    height: 80px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #000744;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.header__inner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 16.82%;
+    padding-right: 16.82%;
+}
+
+.header__logo {
+    width: 140px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.header__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.header__nav {
+    display: flex;
+    align-items: center;
+    gap: 6.25%;
+    margin-left: 1.97%;
+    flex: 1;
+    justify-content: center;
+}
+
+.header__link {
+    font-size: 14px;
+    color: #000744;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+}
+
+.header__link:hover {
+    opacity: 0.7;
+}
+
+.header__link--active {
+    font-weight: bold;
+}
+
+.header__profile {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    border-radius: 50%;
+    flex: 0 0 40px;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.header__profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* =========================================================== */
+/* ========== FOOTER (ДЛЯ MUSOR2) ========== */
+/* =========================================================== */
+
+.footer {
+    width: 100%;
+    height: 80px;
+    background-color: #000744;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.footer__inner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 16.82%;
+    padding-right: 16.82%;
+}
+
+.footer__logo {
+    width: 140px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.footer__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.footer__privacy {
+    font-size: 14px;
+    color: #FFFFFF;
+    text-decoration: none;
+    white-space: nowrap;
+    flex: 1;
+    text-align: center;
+    transition: opacity 0.2s;
+}
+
+.footer__privacy:hover {
+    opacity: 0.7;
+}
+
+.footer__social {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    border-radius: 50%;
+    flex: 0 0 40px;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.footer__social img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+/* =========================================================== */
+/* ========== ВЕРТИКАЛЬНЫЕ ЛИНИИ ПО ЦЕНТРУ ========== */
+/* =========================================================== */
+
+body {
+    position: relative;
+}
+
+/* Левая линия */
+body::before {
+    content: '';
+    position: fixed;
+    top: 80px;                     /* Под header */
+    bottom: 80px;                  /* Над footer */
+    left: calc(50% - 333px);
+    width: 1px;
+    background-color: #000744;
+    z-index: 1;
+    pointer-events: none;
+    margin-top: 60px;
+    margin-bottom: 60px;
+}
+
+/* Правая линия */
+body::after {
+    content: '';
+    position: fixed;
+    top: 80px;                     /* Под header */
+    bottom: 80px;                  /* Над footer */
+    left: calc(50% + 333px);
+    width: 1px;
+    background-color: #000744;
+    z-index: 1;
+    pointer-events: none;
+    margin-top: 60px;
+    margin-bottom: 60px;
+}
+/* =========================================================== */
+/* ========== КОНТЕНТ МЕЖДУ ЛИНИЯМИ ========== */
+/* =========================================================== */
+
+.main-layout {
+    position: relative;
+    z-index: 2;
+    margin-top: 140px;
+    margin-bottom: 140px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.center-section {
+    width: 626px;                  /* 666px - 20px - 20px */
+    margin: 0;
+    padding: 0 20px;               /* Отступы от линий */
+    max-width: 626px;
+}
+
+.group-entries {
+    gap: 20px;                     /* Расстояние между карточками */
+}
+/* =========================================================== */
+/* ========== ПОЛЕ ПОИСКА ========== */
+/* =========================================================== */
+
+.search-input {
+    width: 264px;
+    height: 40px;
+    padding: 0 15px;
+    background-color: #FFFFFF;
+    color: #000744;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    font-size: 14px;
+    outline: none;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.search-input::placeholder {
+    color: #000744;
+    font-size: 14px;
+    opacity: 1;
+}
+/* Иконка в карточке */
+.entry-icon {
+    width: 12px;
+    height: 17px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.entry-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+/* =========================================================== */
+/* ========== ОКНО ПОДТВЕРЖДЕНИЯ УДАЛЕНИЯ ========== */
+/* =========================================================== */
+
+.confirm-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+}
+
+.confirm-overlay.visible {
+    display: flex;
+}
+
+.confirm-box {
+    width: 161px;
+    height: 103px;
+    padding: 10px;
+    background-color: #FFFFFF;
+    border: 1px solid #000744;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.confirm-text {
+    font-size: 10px;
+    color: #000744;
+    margin: 0 0 9px 0;
+    padding: 0;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 7px;
+    justify-content: center;
+}
+
+.confirm-delete-btn {
+    width: 67px;
+    height: 40px;
+    padding: 0;
+    background-color: #00B509;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 2px;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.confirm-delete-btn:hover {
+    background-color: #009A07;
+}
+
+.confirm-cancel-btn {
+    width: 67px;
+    height: 40px;
+    padding: 0;
+    background-color: #000744;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 2px;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.confirm-cancel-btn:hover {
+    background-color: #1a1a6e;
+}
+/* =========================================================== */
+/* ========== КАСТОМНЫЙ ВЫПАДАЮЩИЙ СПИСОК ========== */
+/* =========================================================== */
+
+.custom-select {
+    position: relative;
+    width: 100%;
+    height: 37px;
+    margin-bottom: 15px;
+}
+
+.custom-select-trigger {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+}
+
+.custom-select-text {
+    color: #000744;
+    opacity: 0.6;
+    font-size: 14px;
+}
+
+.custom-select-text.selected {
+    opacity: 1;
+}
+
+.custom-select-options {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 300px;
+    overflow-y: auto;
+    background-color: #FFFFFF;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    z-index: 2500;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.custom-select-options.visible {
+    display: block;
+}
+
+.custom-select-options .category-header {
+    background-color: #F5F5F5;
+    padding: 8px 15px;
+    font-weight: bold;
+    font-size: 13px;
+    color: #000744;
+    border-bottom: 1px solid #e0e0e0;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.custom-select-option {
+    padding: 10px 15px 10px 25px;
+    font-size: 14px;
+    color: #000744;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.custom-select-option:hover {
+    background-color: #F5F5F5;
+}
+
+.custom-select-option.selected {
+    background-color: #000744;
+    color: #FFFFFF;
+}
+.footer__social {
+    cursor: pointer;
+}

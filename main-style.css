@@ -1,0 +1,186 @@
+/* ========== ОСНОВНОЙ КОНТЕНТ ========== */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F5F5F5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-content {
+    margin-top: 80px;              /* ← ВЫСОТА HEADER */
+    flex: 1;
+    padding-left: 16.82%;          /* ← ТАКОЙ ЖЕ ОТСТУП КАК У ЛОГОТИПА */
+    padding-right: 16.82%;         /* ← ТАКОЙ ЖЕ ОТСТУП КАК У ИКОНКИ */
+    padding-top: 60px;
+    padding-bottom: 60px;
+    width: 100%;
+    box-sizing: border-box;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ========== HEADER ========== */
+.header {
+    width: 100%;
+    height: 80px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #000744;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.header__inner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 16.82%;          /* ← 323px от левого края */
+    padding-right: 16.82%;         /* ← 323px от правого края (ТАКОЙ ЖЕ КАК В FOOTER) */
+}
+
+/* Логотип */
+.header__logo {
+    width: 140px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.header__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Навигация */
+.header__nav {
+    display: flex;
+    align-items: center;
+    gap: 6.25%;                    /* ← 120px между "Главная" и "Судейские отчеты" */
+    margin-left: 1.97%;           /* ← 345px от логотипа до "Главная" */
+    flex: 1;                       /* ← ЗАНИМАЕТ ВСЁ СВОБОДНОЕ ПРОСТРАНСТВО */
+    justify-content: center;       /* ← ЦЕНТРИРУЕТ ССЫЛКИ ПО ГОРИЗОНТАЛИ */
+}
+
+.header__link {
+    font-size: 14px;
+    color: #000744;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+}
+
+.header__link:hover {
+    opacity: 0.7;
+}
+
+.header__link--active {
+    font-weight: bold;
+}
+
+/* Иконка профиля */
+.header__profile {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    cursor: pointer;
+    margin-left: 23.18%;           /* ← 445px от "Судейские отчеты" до иконки */
+}
+
+.header__profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}   
+/* ========== FOOTER ========== */
+.footer {
+    width: 100%;
+    height: 80px;
+    background-color: #000744;
+    display: flex;
+    align-items: center;
+}
+
+.footer__inner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 16.82%;          /* ← 323px от левого края */
+    padding-right: 16.82%;         /* ← 323px от правого края */
+}
+
+/* Логотип */
+.footer__logo {
+    width: 140px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.footer__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Политика конфиденциальности — ПО ЦЕНТРУ МЕЖДУ ЛОГО И ИКОНКОЙ */
+.footer__privacy {
+    font-size: 14px;
+    color: #FFFFFF;
+    text-decoration: none;
+    white-space: nowrap;
+    flex: 1;                       /* ← ЗАНИМАЕТ ВСЁ ПРОСТРАНСТВО МЕЖДУ ЛОГО И ИКОНКОЙ */
+    text-align: center;            /* ← ТЕКСТ ПО ЦЕНТРУ */
+    transition: opacity 0.2s;
+}
+
+.footer__privacy:hover {
+    opacity: 0.7;
+}   
+
+/* Иконка соц. сетей */
+.footer__social {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.footer__social img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Иконка профиля */
+.header__profile {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;               /* ← МИНИМАЛЬНАЯ ШИРИНА */
+    max-width: 40px;               /* ← МАКСИМАЛЬНАЯ ШИРИНА */
+    border-radius: 50%;
+    flex: 0 0 40px;                /* ← ЖЁСТКАЯ ФИКСАЦИЯ ШИРИНЫ */
+    cursor: pointer;
+    margin-left: auto;             /* ← ПРИЖИМАЕТ К ПРАВОМУ КРАЮ ПОСЛЕ PADDING */
+}
+
+/* Иконка соц. сетей */
+.footer__social {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;               /* ← МИНИМАЛЬНАЯ ШИРИНА */
+    max-width: 40px;               /* ← МАКСИМАЛЬНАЯ ШИРИНА */
+    border-radius: 50%;
+    flex: 0 0 40px;                /* ← ЖЁСТКАЯ ФИКСАЦИЯ ШИРИНЫ */
+    cursor: pointer;
+    margin-left: auto;             /* ← ПРИЖИМАЕТ К ПРАВОМУ КРАЮ ПОСЛЕ PADDING */
+}

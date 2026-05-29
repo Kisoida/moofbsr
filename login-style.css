@@ -1,0 +1,166 @@
+/* =========================================================== */
+/* ========== СТРАНИЦА АВТОРИЗАЦИИ ========== */
+/* =========================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #000744;     /* ← ЦВЕТ ФОНА СТРАНИЦЫ */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ========== КОНТЕЙНЕР ФОРМЫ (ОБЩИЙ) ========== */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* ========== БЕЛАЯ ФОРМА (ВХОД) ========== */
+.auth-box {
+    width: 459px;                  /* ← ШИРИНА ФОРМЫ */
+    height: 478px;                 /* ← ВЫСОТА ФОРМЫ */
+    background-color: #FFFFFF;     /* ← ЦВЕТ ФОРМЫ */
+    border-radius: 5px;            /* ← ЗАКРУГЛЕНИЕ УГЛОВ */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* ========== БЕЛАЯ ФОРМА (ВОССТАНОВЛЕНИЕ ПАРОЛЯ) ========== */
+.auth-box-forgot {
+    height: 362px;                 /* ← ВЫСОТА ФОРМЫ ВОССТАНОВЛЕНИЯ */
+}
+
+/* ========== ЛОГОТИП ========== */
+.auth-logo {
+    width: 158px;                  /* ← ШИРИНА ЛОГОТИПА */
+    height: 123px;                 /* ← ВЫСОТА ЛОГОТИПА */
+    margin-top: 50px;              /* ← ОТСТУП СВЕРХУ */
+    margin-left: 151px;            /* ← ОТСТУП СЛЕВА */
+    margin-right: 150px;           /* ← ОТСТУП СПРАВА */
+    margin-bottom: 56px;           /* ← ОТСТУП ДО ПОЛЯ ЛОГИНА */
+    background-color: #ffffff;     /* ← ВРЕМЕННЫЙ ФОН (УДАЛИТЬ ПОСЛЕ ВСТАВКИ КАРТИНКИ) */
+    border-radius: 5px;
+    /* ЗАМЕНИТЬ: display: flex; justify-content: center; align-items: center; */
+}
+
+.auth-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ========== ПОЛЯ ВВОДА (ЛОГИН, ПАРОЛЬ, ПОЧТА) ========== */
+.auth-input {
+    width: 403px;                  /* ← ШИРИНА ПОЛЯ ВВОДА */
+    height: 44px;                  /* ← ВЫСОТА ПОЛЯ ВВОДА */
+    background-color: #FFFFFF;     /* ← ЦВЕТ ФОНА */
+    border: 1px solid #000744;     /* ← ГРАНИЦА: толщина стиль цвет */
+    border-radius: 2px;            /* ← ЗАКРУГЛЕНИЕ УГЛОВ */
+    padding-left: 20px;            /* ← ОТСТУП ТЕКСТА СЛЕВА */
+    font-size: 14px;               /* ← РАЗМЕР ТЕКСТА */
+    color: #000744;                /* ← ЦВЕТ ТЕКСТА */
+    outline: none;
+    margin-bottom: 20px;           /* ← ОТСТУП МЕЖДУ ПОЛЯМИ (для логина и пароля) */
+}
+
+/* Стилизация текста-подсказки (placeholder) */
+.auth-input::placeholder {
+    color: #000744;                /* ← ЦВЕТ ПЛЕЙСХОЛДЕРА */
+    opacity: 0.8;                  /* ← ПРОЗРАЧНОСТЬ (0.8 = 80%) */
+    font-size: 14px;               /* ← РАЗМЕР ТЕКСТА ПЛЕЙСХОЛДЕРА */
+}
+
+/* Отступ для поля пароля (меньше, чем для логина) */
+#loginPassword {
+    margin-bottom: 14px;           /* ← ОТСТУП ДО ССЫЛКИ "ЗАБЫЛИ ПАРОЛЬ?" */
+}
+
+/* Отступ для поля почты в форме восстановления */
+#forgotEmail {
+    margin-top: 20px;              /* ← ОТСТУП СВЕРХУ ОТ ЛОГОТИПА */
+    margin-bottom: 15px;           /* ← ОТСТУП ДО КНОПКИ "ОТПРАВИТЬ" */
+}
+
+/* ========== ССЫЛКА "ЗАБЫЛИ ПАРОЛЬ?" ========== */
+.auth-forgot-link {
+    font-size: 12px;               /* ← РАЗМЕР ТЕКСТА */
+    color: #000744;                /* ← ЦВЕТ ТЕКСТА */
+    text-decoration: underline;    /* ← НИЖНЕЕ ПОДЧЁРКИВАНИЕ */
+    cursor: pointer;
+    margin-bottom: 26px;           /* ← ОТСТУП ДО КНОПКИ "ВОЙТИ" */
+    text-align: center;
+    width: 100%;
+}
+
+.auth-forgot-link:hover {
+    opacity: 0.7;                  /* ← ПРОЗРАЧНОСТЬ ПРИ НАВЕДЕНИИ */
+}
+
+/* ========== КНОПКА "ВОЙТИ" / "ОТПРАВИТЬ" ========== */
+.auth-btn {
+    width: 121px;                  /* ← ШИРИНА КНОПКИ */
+    height: 34px;                  /* ← ВЫСОТА КНОПКИ */
+    background-color: #00B509;     /* ← ЦВЕТ КНОПКИ */
+    color: #FFFFFF;                /* ← ЦВЕТ ТЕКСТА */
+    border: none;
+    border-radius: 2px;            /* ← ЗАКРУГЛЕНИЕ УГЛОВ */
+    font-size: 14px;               /* ← РАЗМЕР ТЕКСТА */
+    cursor: pointer;
+    display: flex;
+    justify-content: center;       /* ← ГОРИЗОНТАЛЬНОЕ ЦЕНТРИРОВАНИЕ ТЕКСТА */
+    align-items: center;           /* ← ВЕРТИКАЛЬНОЕ ЦЕНТРИРОВАНИЕ ТЕКСТА */
+    transition: background-color 0.2s;
+
+}
+
+.auth-btn:hover {
+    background-color: #009A07;     /* ← ЦВЕТ КНОПКИ ПРИ НАВЕДЕНИИ */
+}
+/* ========== ОБЁРТКА ДЛЯ ПОЛЯ ПАРОЛЯ С ГЛАЗИКОМ ========== */
+.auth-password-wrapper {
+    position: relative;
+    width: 403px;                  /* ← ШИРИНА КАК У ПОЛЯ ВВОДА */
+    height: 44px;                  /* ← ВЫСОТА КАК У ПОЛЯ ВВОДА */
+    margin-bottom: 14px;           /* ← ОТСТУП ДО ССЫЛКИ "ЗАБЫЛИ ПАРОЛЬ?" */
+}
+
+/* Поле ввода внутри обёртки */
+.auth-input-password {
+    width: 100%;
+    height: 100%;
+    padding-right: 45px;           /* ← МЕСТО ДЛЯ ГЛАЗИКА */
+    margin-bottom: 0;              /* ← УБИРАЕМ ОТСТУП, ОН У ОБЁРТКИ */
+}
+
+/* Глазик */
+.password-toggle {
+    position: absolute;
+    right: 20px;                   /* ← ОТСТУП ОТ ПРАВОГО КРАЯ */
+    top: 50%;                      /* ← ВЕРТИКАЛЬНО ПО ЦЕНТРУ */
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;               /* ← РАЗМЕР ИКОНКИ */
+    user-select: none;
+    opacity: 0.6;                  /* ← ПРОЗРАЧНОСТЬ */
+    transition: opacity 0.2s;
+}
+
+.password-toggle:hover {
+    opacity: 1;                    /* ← ПОЛНАЯ ЯРКОСТЬ ПРИ НАВЕДЕНИИ */
+}

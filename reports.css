@@ -1,0 +1,711 @@
+/* =========================================================== */
+/* ========== СТРАНИЦА "СУДЕЙСКИЕ ОТЧЕТЫ" — СТИЛИ ========== */
+/* =========================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F5F5F5;     /* ← ЦВЕТ ФОНА СТРАНИЦЫ */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;             /* ← МИНИМАЛЬНАЯ ВЫСОТА НА ВЕСЬ ЭКРАН */
+}
+
+/* =========================================================== */
+/* ========== HEADER ========== */
+/* =========================================================== */
+
+.header {
+    width: 100%;
+    height: 80px;                  /* ← ВЫСОТА ХЕДЕРА */
+    background-color: #FFFFFF;     /* ← БЕЛЫЙ ФОН */
+    border-bottom: 1px solid #000744; /* ← НИЖНЯЯ ГРАНИЦА */
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.header__inner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 16.82%;          /* ← 323px от левого края */
+    padding-right: 16.82%;         /* ← 323px от правого края */
+}
+
+/* Логотип */
+.header__logo {
+    width: 140px;                  /* ← ШИРИНА ЛОГОТИПА */
+    height: 40px;                  /* ← ВЫСОТА ЛОГОТИПА */
+    flex-shrink: 0;
+}
+
+.header__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Навигация */
+.header__nav {
+    display: flex;
+    align-items: center;
+    gap: 6.25%;                    /* ← 120px между ссылками */
+    margin-left: 1.97%;            /* ← ОТСТУП ОТ ЛОГОТИПА */
+    flex: 1;
+    justify-content: center;       /* ← ЦЕНТРИРОВАНИЕ ССЫЛОК */
+}
+
+.header__link {
+    font-size: 14px;               /* ← РАЗМЕР ТЕКСТА */
+    color: #000744;                /* ← ЦВЕТ ТЕКСТА */
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+}
+
+.header__link:hover {
+    opacity: 0.7;
+}
+
+.header__link--active {
+    font-weight: bold;             /* ← ЖИРНЫЙ ДЛЯ АКТИВНОЙ */
+}
+
+/* Иконка профиля */
+.header__profile {
+    width: 40px;                   /* ← ШИРИНА ИКОНКИ */
+    height: 40px;                  /* ← ВЫСОТА ИКОНКИ */
+    min-width: 40px;
+    max-width: 40px;
+    border-radius: 50%;            /* ← КРУГЛАЯ */
+    flex: 0 0 40px;
+    cursor: pointer;
+    margin-left: auto;             /* ← ПРИЖИМАЕТ К ПРАВОМУ КРАЮ */
+}
+
+.header__profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* =========================================================== */
+/* ========== ОСНОВНОЙ КОНТЕНТ ========== */
+/* =========================================================== */
+
+.main-content {
+    margin-top: 80px;              /* ← ОТСТУП = ВЫСОТА HEADER */
+    flex: 1;                       /* ← ЗАНИМАЕТ ВСЁ СВОБОДНОЕ ПРОСТРАНСТВО */
+    padding-left: 16.82%;          /* ← ТАКОЙ ЖЕ ОТСТУП КАК У ЛОГОТИПА */
+    padding-right: 16.82%;         /* ← ТАКОЙ ЖЕ ОТСТУП КАК У ИКОНКИ */
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+/* =========================================================== */
+/* ========== КНОПКА "ДОБАВИТЬ ОТЧЕТ" ========== */
+/* =========================================================== */
+
+.add-report-btn {
+    width: 264px;                  /* ← ШИРИНА КНОПКИ */
+    height: 51px;                  /* ← ВЫСОТА КНОПКИ */
+    background-color: #00B509;     /* ← ЦВЕТ КНОПКИ */
+    color: #FFFFFF;                /* ← ЦВЕТ ТЕКСТА */
+    border: none;
+    border-radius: 2px;            /* ← ЗАКРУГЛЕНИЕ УГЛОВ */
+    font-size: 14px;               /* ← РАЗМЕР ТЕКСТА */
+    cursor: pointer;
+    display: flex;
+    align-items: center;           /* ← ВЕРТИКАЛЬНЫЙ ЦЕНТР */
+    justify-content: center;       /* ← ГОРИЗОНТАЛЬНЫЙ ЦЕНТР */
+    transition: background-color 0.2s;
+    margin-bottom: 20px;           /* ← ОТСТУП ДО ПОЛЯ ПОИСКА */
+}
+
+.add-report-btn:hover {
+    background-color: #009A07;     /* ← ЦВЕТ ПРИ НАВЕДЕНИИ */
+}
+
+/* =========================================================== */
+/* ========== ПОЛЕ ПОИСКА ========== */
+/* =========================================================== */
+
+.search-wrapper {
+    position: relative;
+    width: 264px;                  /* ← ШИРИНА ПОЛЯ */
+    height: 51px;                  /* ← ВЫСОТА ПОЛЯ */
+    margin-bottom: 20px;           /* ← ОТСТУП СНИЗУ */
+}
+
+.search-input {
+    width: 100%;
+    height: 100%;
+    background-color: transparent; /* ← ПРОЗРАЧНЫЙ ФОН */
+    border: 1px solid #000744;     /* ← ГРАНИЦА: толщина стиль цвет */
+    border-radius: 2px;            /* ← ЗАКРУГЛЕНИЕ УГЛОВ */
+    padding-left: 33px;            /* ← ОТСТУП ТЕКСТА СЛЕВА */
+    padding-right: 50px;           /* ← МЕСТО ДЛЯ ИКОНКИ */
+    font-size: 14px;               /* ← РАЗМЕР ТЕКСТА */
+    color: #000744;                /* ← ЦВЕТ ТЕКСТА */
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: #000744;                /* ← ЦВЕТ ПЛЕЙСХОЛДЕРА */
+    font-size: 14px;               /* ← РАЗМЕР ПЛЕЙСХОЛДЕРА */
+}
+
+.search-icon {
+    position: absolute;
+    right: 28px;                   /* ← РЕГУЛИРУЙ ПОЗИЦИЮ: больше = левее, меньше = правее */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 17px;
+    height: 17px;
+    pointer-events: none;
+}
+
+.search-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+/* =========================================================== */
+/* ========== FOOTER ========== */
+/* =========================================================== */
+
+.footer {
+    width: 100%;
+    height: 80px;                  /* ← ВЫСОТА ФУТЕРА */
+    background-color: #000744;     /* ← ЦВЕТ ФОНА */
+    display: flex;
+    align-items: center;
+}
+
+.footer__inner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 16.82%;          /* ← 323px от левого края */
+    padding-right: 16.82%;         /* ← 323px от правого края */
+}
+
+/* Логотип */
+.footer__logo {
+    width: 140px;                  /* ← ШИРИНА ЛОГОТИПА */
+    height: 40px;                  /* ← ВЫСОТА ЛОГОТИПА */
+    flex-shrink: 0;
+}
+
+.footer__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Политика конфиденциальности */
+.footer__privacy {
+    font-size: 14px;               /* ← РАЗМЕР ТЕКСТА */
+    color: #FFFFFF;                /* ← БЕЛЫЙ ЦВЕТ */
+    text-decoration: none;
+    white-space: nowrap;
+    flex: 1;                       /* ← ЗАНИМАЕТ ВСЁ ПРОСТРАНСТВО */
+    text-align: center;            /* ← ТЕКСТ ПО ЦЕНТРУ */
+    transition: opacity 0.2s;
+}
+
+.footer__privacy:hover {
+    opacity: 0.7;
+}
+
+/* Иконка соц. сетей */
+.footer__social {
+    width: 40px;                   /* ← ШИРИНА ИКОНКИ */
+    height: 40px;                  /* ← ВЫСОТА ИКОНКИ */
+    min-width: 40px;
+    max-width: 40px;
+    border-radius: 50%;            /* ← КРУГЛАЯ */
+    flex: 0 0 40px;
+    cursor: pointer;
+    margin-left: auto;             /* ← ПРИЖИМАЕТ К ПРАВОМУ КРАЮ */
+}
+
+.footer__social img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+
+
+
+/* =========================================================== */
+/* ========== ВЕРТИКАЛЬНЫЕ ЛИНИИ НА ВСЮ ВЫСОТУ КОНТЕНТА ========== */
+/* =========================================================== */
+
+.main-content {
+    position: relative;            /* ← ДЛЯ ПОЗИЦИОНИРОВАНИЯ ЛИНИЙ */
+    margin-top: 80px;
+    flex: 1;
+    padding-left: 16.82%;
+    padding-right: 16.82%;
+    padding-top: 60px;             /* ← ОТСТУП СВЕРХУ */
+    padding-bottom: 60px;          /* ← ОТСТУП СНИЗУ */
+}
+
+/* Левая вертикальная линия */
+.main-content::before {
+    content: '';
+    position: absolute;
+    top: 60px;                     /* ← УЧИТЫВАЕТ PADDING-TOP */
+    bottom: 60px;                  /* ← УЧИТЫВАЕТ PADDING-BOTTOM */
+    left: calc(50% - 333px);
+    width: 1px;
+    background-color: #000744;
+    z-index: 1;
+}
+
+/* Правая вертикальная линия */
+.main-content::after {
+    content: '';
+    position: absolute;
+    top: 60px;                     /* ← УЧИТЫВАЕТ PADDING-TOP */
+    bottom: 60px;                  /* ← УЧИТЫВАЕТ PADDING-BOTTOM */
+    left: calc(50% + 333px);
+    width: 1px;
+    background-color: #000744;
+    z-index: 1;
+}
+/* =========================================================== */
+/* ========== ОБЁРТКА ДЛЯ КНОПОК (ПРАВЕЕ ПРАВОЙ ЛИНИИ) ========== */
+/* =========================================================== */
+
+.reports-actions {
+    position: absolute;
+    left: calc(50% + 333px + 20px); /* ← ПРАВАЯ ЛИНИЯ + 20px */
+    top: 60px;                     /* ← УЧИТЫВАЕТ PADDING-TOP */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;                     /* ← РАССТОЯНИЕ МЕЖДУ КНОПКОЙ И ПОИСКОМ */
+    z-index: 2;
+}
+
+/* Убираем внешние отступы у кнопки и поиска */
+.reports-actions .add-report-btn {
+    margin-bottom: 0;
+}
+
+.reports-actions .search-wrapper {
+    margin-bottom: 0;
+}
+
+/* =========================================================== */
+/* ========== ТЕКСТ-ЗАГЛУШКА (НЕТ ОТЧЕТОВ) ========== */
+/* =========================================================== */
+
+.reports-empty {
+    position: absolute;
+    top: 50%;                      /* ← ВЕРТИКАЛЬНЫЙ ЦЕНТР */
+    left: 50%;                     /* ← ГОРИЗОНТАЛЬНЫЙ ЦЕНТР */
+    transform: translate(-50%, -50%); /* ← ТОЧНОЕ ЦЕНТРИРОВАНИЕ */
+    text-align: center;
+    z-index: 2;
+    width: 666px;                  /* ← ШИРИНА МЕЖДУ ЛИНИЯМИ */
+}
+
+.reports-empty__text {
+    font-size: 16px;               /* ← РАЗМЕР ТЕКСТА */
+    color: #000744;                /* ← ЦВЕТ ТЕКСТА */
+    line-height: 1.5;              /* ← МЕЖСТРОЧНЫЙ ИНТЕРВАЛ */
+    margin: 0;
+}
+/* =========================================================== */
+/* ========== ФОРМА ДОБАВЛЕНИЯ ОТЧЕТА ========== */
+/* =========================================================== */
+
+.reports-form {
+    position: absolute;
+    top: 60px;
+    left: calc(50% - 333px);       /* ← ЛЕВАЯ ЛИНИЯ */
+    width: 666px;                  /* ← ШИРИНА МЕЖДУ ЛИНИЯМИ */
+    min-height: 400px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* =========================================================== */
+/* ========== КНОПКА ВОЗВРАТА (СЛЕВА ОТ ЛЕВОЙ ЛИНИИ) ========== */
+/* =========================================================== */
+
+.back-to-list-btn {
+    position: absolute;
+    left: calc(50% - 333px - 103px); /* ← ЛЕВАЯ ЛИНИЯ - 103px */
+    top: 60px;                     /* ← УЧИТЫВАЕТ PADDING-TOP */
+    width: 40px;                   /* ← ШИРИНА КНОПКИ */
+    height: 40px;                  /* ← ВЫСОТА КНОПКИ */
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-to-list-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+/* =========================================================== */
+/* ========== ФОРМА ДОБАВЛЕНИЯ ОТЧЕТА ========== */
+/* =========================================================== */
+
+.reports-form {
+    position: absolute;
+    top: 60px;
+    left: calc(50% - 333px);       /* ← ЛЕВАЯ ЛИНИЯ */
+    width: 666px;                  /* ← ШИРИНА МЕЖДУ ЛИНИЯМИ */
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;       /* ← ЦЕНТР ПО ВЕРТИКАЛИ */
+    height: calc(100% - 120px);    /* ← ВЫСОТА МИНУС PADDING */
+    gap: 20px;                     /* ← РАССТОЯНИЕ МЕЖДУ ЭЛЕМЕНТАМИ */
+}
+
+/* =========================================================== */
+/* ========== 1. ПОЛЕ НАИМЕНОВАНИЯ (НА ВСЮ ШИРИНУ) ========== */
+/* =========================================================== */
+
+.form-input--full {
+    width: calc(100% - 40px);      /* ← ШИРИНА МИНУС ОТСТУПЫ ПО 20px */
+    height: 59px;                  /* ← ВЫСОТА */
+    background-color: #000744;     /* ← ЦВЕТ КНОПКИ */
+    color: #FFFFFF;                /* ← ЦВЕТ ТЕКСТА */
+    border: none;
+    border-radius: 2px;            /* ← ЗАКРУГЛЕНИЕ */
+    font-size: 16px;               /* ← РАЗМЕР ТЕКСТА */
+    text-align: center;            /* ← ТЕКСТ ПО ЦЕНТРУ */
+    cursor: pointer;
+    outline: none;
+    margin: 0 20px;                /* ← ОТСТУПЫ ОТ ЛИНИЙ */
+}
+
+.form-input--full::placeholder {
+    color: #FFFFFF;                /* ← ЦВЕТ ПЛЕЙСХОЛДЕРА */
+    font-size: 16px;               /* ← РАЗМЕР ПЛЕЙСХОЛДЕРА */
+    opacity: 1;
+}
+
+.form-input--full:focus {
+    background-color: #FFFFFF;     /* ← БЕЛЫЙ ФОН ПРИ ВВОДЕ */
+    color: #000744;                /* ← ТЁМНЫЙ ТЕКСТ ПРИ ВВОДЕ */
+    border: 1px solid #00B509;     /* ← ЗЕЛЁНАЯ РАМКА ПРИ ВВОДЕ */
+}
+
+.form-input--full:focus::placeholder {
+    color: transparent;            /* ← СКРЫВАЕМ ПЛЕЙСХОЛДЕР ПРИ ФОКУСЕ */
+}
+
+/* =========================================================== */
+/* ========== 2-3. СТРОКА С ДАТАМИ ========== */
+/* =========================================================== */
+
+.form-row {
+    display: flex;
+    gap: 20px;                     /* ← РАССТОЯНИЕ МЕЖДУ ДАТАМИ */
+    width: calc(100% - 40px);      /* ← ШИРИНА МИНУС ОТСТУПЫ ПО 20px */
+    margin: 0 20px;                /* ← ОТСТУПЫ ОТ ЛИНИЙ */
+}
+
+.form-date {
+    position: relative;
+    flex: 1;                       /* ← ПОРОВНУ ДЕЛЯТ ПРОСТРАНСТВО */
+    height: 59px;                  /* ← ВЫСОТА */
+}
+
+.form-date__icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    z-index: 2;
+    cursor: pointer;               /* ← КУРСОР-РУКА */
+    pointer-events: auto;          /* ← КЛИКАБЕЛЬНО */
+    border-radius: 4px;
+}
+
+.form-date__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.form-input--date {
+    width: 100%;
+    height: 100%;
+    background-color: #000744;     /* ← ЦВЕТ КНОПКИ */
+    color: #FFFFFF;                /* ← ЦВЕТ ТЕКСТА */
+    border: none;
+    border-radius: 2px;            /* ← ЗАКРУГЛЕНИЕ */
+    font-size: 16px;               /* ← РАЗМЕР ТЕКСТА */
+    text-align: center;            /* ← ТЕКСТ ПО ЦЕНТРУ */
+    cursor: pointer;
+    outline: none;
+    padding-left: 44px;            /* ← ОТСТУП ДЛЯ ИКОНКИ (10px + 24px + 10px) */
+    padding-right: 10px;
+}
+
+.form-input--date::placeholder {
+    color: #FFFFFF;
+    font-size: 16px;
+    opacity: 1;
+}
+
+/* =========================================================== */
+/* ========== 4. КНОПКА "СОЗДАТЬ" ========== */
+/* =========================================================== */
+
+.form-submit-btn {
+    width: calc(100% - 40px);      /* ← ШИРИНА МИНУС ОТСТУПЫ ПО 20px */
+    height: 59px;                  /* ← ВЫСОТА */
+    background-color: #000744;     /* ← ЦВЕТ КНОПКИ */
+    color: #FFFFFF;                /* ← ЦВЕТ ТЕКСТА */
+    border: none;
+    border-radius: 2px;            /* ← ЗАКРУГЛЕНИЕ */
+    font-size: 16px;               /* ← РАЗМЕР ТЕКСТА */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    margin: 0 20px;                /* ← ОТСТУПЫ ОТ ЛИНИЙ */
+}
+
+.form-submit-btn:hover {
+    background-color: #009A07;     /* ← ЦВЕТ ПРИ НАВЕДЕНИИ */
+}
+
+/* =========================================================== */
+/* ========== ЛИНИИ И КНОПКА НАЗАД ПРИ АКТИВНОЙ ФОРМЕ ========== */
+/* =========================================================== */
+
+/* Левая линия */
+.main-content.form-active::before {
+    top: 50%;
+    bottom: auto;
+    height: 217px;
+    margin-top: -108.5px;          /* Половина высоты для точного центра */
+}
+
+/* Правая линия */
+.main-content.form-active::after {
+    top: 50%;
+    bottom: auto;
+    height: 217px;
+    margin-top: -108.5px;          /* Половина высоты для точного центра */
+}
+
+/* Кнопка назад */
+.main-content.form-active .back-to-list-btn {
+    top: 50%;
+    margin-top: -108.5px;          /* На одном уровне с верхом линий */
+}
+.footer__social {
+    cursor: pointer;
+}
+/* =========================================================== */
+/* ========== СПИСОК ОТЧЕТОВ ========== */
+/* =========================================================== */
+
+.reports-list {
+    position: absolute;
+    top: 60px;
+    left: calc(50% - 333px);
+    width: 666px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 2;
+}
+
+.report-card {
+    width: 626px;
+    height: 51px;
+    background-color: #000744;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    margin: 0 20px;
+    box-sizing: border-box;
+}
+
+.report-card:hover {
+    background-color: #1a1a6e;
+}
+
+.report-card__title {
+    color: #FFFFFF;
+    font-size: 14px;
+    padding-left: 15px;
+    padding-right: 5px;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: calc(100% - 20px - 40px - 40px - 40px - 40px);
+}
+.report-card__divider {
+    position: absolute;
+    right: 187px;
+    width: 1px;
+    height: 31px;
+    background-color: #FFFFFF;
+}
+
+.report-card__icons {
+    position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding-right: 40px;
+}
+
+.report-card__icon {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.report-card__icon--export {
+    width: 14px;
+    height: 12px;
+}
+
+.report-card__icon--pdf {
+    width: 17px;
+    height: 11px;
+}
+
+.report-card__icon--delete {
+    width: 12px;
+    height: 17px;
+}
+
+.report-card__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.report-card__icon:hover {
+    opacity: 0.7;
+}
+/* =========================================================== */
+/* ========== ОКНО ПОДТВЕРЖДЕНИЯ УДАЛЕНИЯ ========== */
+/* =========================================================== */
+
+.confirm-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+}
+
+.confirm-overlay.visible {
+    display: flex;
+}
+
+.confirm-box {
+    width: 161px;
+    height: 103px;
+    padding: 10px;
+    background-color: #FFFFFF;
+    border: 1px solid #000744;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.confirm-text {
+    font-size: 10px;
+    color: #000744;
+    margin: 0 0 9px 0;
+    padding: 0;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 7px;
+    justify-content: center;
+}
+
+.confirm-delete-btn {
+    width: 67px;
+    height: 40px;
+    padding: 0;
+    background-color: #00B509;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 2px;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.confirm-delete-btn:hover {
+    background-color: #009A07;
+}
+
+.confirm-cancel-btn {
+    width: 67px;
+    height: 40px;
+    padding: 0;
+    background-color: #000744;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 2px;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.confirm-cancel-btn:hover {
+    background-color: #1a1a6e;
+}

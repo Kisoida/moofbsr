@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Судейские отчеты - Федерация бокса</title>
+    <link rel="stylesheet" href="reports.css">
+    <script src="js/docx.min.js"></script>
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+        <div class="header__inner">
+            <div class="header__logo">
+                <img src="img_musorka/Горизонтальный_Цвет 2.svg" alt="Логотип">
+            </div>
+            <nav class="header__nav">
+                <a href="index.html" class="header__link">Главная</a>
+                <a href="reports.html" class="header__link header__link--active">Судейские отчеты</a>
+            </nav>
+            <div class="header__profile">
+                <img src="img_musorka/Vector.svg" alt="Профиль">
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== ОСНОВНОЙ КОНТЕНТ ========== -->
+    <main class="main-content">
+
+        <!-- КНОПКИ (ПРАВЕЕ ПРАВОЙ ЛИНИИ) -->
+        <div class="reports-actions" id="reportsActions">
+            <button class="add-report-btn" id="addReportBtn">Добавить отчет</button>
+            <div class="search-wrapper">
+                <input type="text" class="search-input" placeholder="Поиск по наименованию">
+                <div class="search-icon">
+                    <img src="img_musorka/zalupina.svg" alt="Поиск">
+                </div>
+            </div>
+        </div>
+
+        <!-- ТЕКСТ-ЗАГЛУШКА (КОГДА НЕТ ОТЧЕТОВ) -->
+        <div class="reports-empty" id="reportsEmpty">
+            <p class="reports-empty__text">У вас пока что нет судейских отчётов.</p>
+            <p class="reports-empty__text">Нажмите на кнопку "Добавить судейский отчёт"</p>
+        </div>
+
+        <!-- СПИСОК ОТЧЕТОВ -->
+        <div class="reports-list" id="reportsList" style="display: none;"></div>
+
+        <!-- ФОРМА ДОБАВЛЕНИЯ ОТЧЕТА (ИЗНАЧАЛЬНО СКРЫТА) -->
+        <div class="reports-form" id="reportsForm" style="display: none;">
+            <input type="text" class="form-input form-input--full" id="competitionName" placeholder="Наименование соревнований">
+            <div class="form-row">
+                <div class="form-date">
+                    <div class="form-date__icon" id="startDateIcon">
+                        <img src="img_musorka/сalendar.svg" alt="Календарь">
+                    </div>
+                    <input type="text" class="form-input form-input--date" id="startDate" placeholder="Начало соревнований" maxlength="10">
+                </div>
+                <div class="form-date">
+                    <div class="form-date__icon" id="endDateIcon">
+                        <img src="img_musorka/сalendar.svg" alt="Календарь">
+                    </div>
+                    <input type="text" class="form-input form-input--date" id="endDate" placeholder="Конец соревнований" maxlength="10">
+                </div>
+            </div>
+            <input type="date" id="startDatePicker" style="position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0;">
+            <input type="date" id="endDatePicker" style="position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0;">
+            <button class="form-submit-btn" id="createReportBtn">Создать</button>
+        </div>
+
+        <!-- КНОПКА ВОЗВРАТА -->
+        <button class="back-to-list-btn" id="backToListBtn" style="display: none;">
+            <img src="img_musorka/Стрелка назад.svg" alt="Назад">
+        </button>
+
+        <!-- ОКНО ПОДТВЕРЖДЕНИЯ УДАЛЕНИЯ -->
+        <div class="confirm-overlay" id="confirmOverlay">
+            <div class="confirm-box">
+                <p class="confirm-text">ВЫ ТОЧНО<br>ХОТИТЕ УДАЛИТЬ ЗАПИСЬ?</p>
+                <div class="confirm-actions">
+                    <button class="confirm-delete-btn" id="confirmDeleteBtn">Удалить</button>
+                    <button class="confirm-cancel-btn" id="confirmCancelBtn">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="footer__logo">
+                <img src="img_musorka/Горизонтальный_Белый 1.svg" alt="Логотип">
+            </div>
+            <a href="privacy.html" class="footer__privacy">Политика конфиденциальности</a>
+            <a href="https://vk.com/club218839246" target="_blank" class="footer__social">
+                <img src="img_musorka/socials.svg" alt="Соц. сеть">
+            </a>
+        </div>
+    </footer>
+
+    <script src="reports.js"></script>
+</body>
+</html>

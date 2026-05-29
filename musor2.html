@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Записи, сгруппированные по судейским коллегиям (со сворачиванием)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+    <!-- ========== HEADER ========== -->
+
+<body>
+<header class="header">
+        <div class="header__inner">
+            
+            <!-- ЛОГОТИП -->
+            <div class="header__logo">
+                <img src="img_musorka/Горизонтальный_Цвет 2.svg" alt="Логотип">
+            </div>
+
+            <!-- НАВИГАЦИЯ -->
+            <nav class="header__nav">
+                <a href="index.html" class="header__link header__link--active">Главная</a>
+                <a href="reports.html" class="header__link">Судейские отчеты</a>
+            </nav>
+
+            <!-- ИКОНКА ПРОФИЛЯ -->
+            <div class="header__profile">
+                <img src="img_musorka/Vector.svg" alt="Профиль">
+            </div>
+
+        </div>
+</header>    
+    <div class="main-layout">
+        <!-- Навигация -->
+        <div class="navigation">
+            <button class="nav-btn" id="back-btn"><img src="img_musorka/Стрелка назад.svg" alt="Назад"></button>
+            <button class="nav-btn active" data-page="judges">Список судей</button>
+            <button class="nav-btn" data-page="other">Состав судейских коллегий</button>
+        </div>
+
+        <!-- Центральная часть: три группы (страница судей) -->
+        <div class="center-section page" id="judges-page">
+            <!-- Главная судейская коллегия -->
+            <div class="group-container" id="group-main">
+                <div class="group-header" data-group="main">
+                    <h2 class="group-title">ГЛАВНАЯ СУДЕЙСКАЯ КОЛЛЕГИЯ</h2>
+                    <span class="collapse-icon"><img src="img_musorka/arrow-down.svg" alt="стрелочка"></span>
+                </div>
+                <div class="group-entries" id="entries-main"></div>
+            </div>
+            
+            <!-- Рефери и боковые судьи -->
+            <div class="group-container" id="group-referee">
+                <div class="group-header" data-group="referee">
+                    <h2 class="group-title">РЕФЕРИ И БОКОВЫЕ СУДЬИ</h2>
+                    <span class="collapse-icon"><img src="img_musorka/arrow-down.svg" alt="стрелочка"></span>
+                </div>
+                <div class="group-entries" id="entries-referee"></div>
+            </div>
+            
+            <!-- Судейский вспомогательный аппарат -->
+            <div class="group-container" id="group-support">
+                <div class="group-header" data-group="support">
+                    <h2 class="group-title">СУДЕЙСКИЙ ВСПОМОГАТЕЛЬНЫЙ АППАРАТ</h2>
+                    <span class="collapse-icon"><img src="img_musorka/arrow-down.svg" alt="стрелочка"></span>
+                </div>
+                <div class="group-entries" id="entries-support"></div>
+            </div>
+        </div>
+
+        <!-- Другая страница с таблицами составов всех коллегий -->
+        <div class="center-section page" id="other-page" style="display: none;">
+            <!-- Состав главной судейской коллегии -->
+            <div class="table-container">
+                <h2 class="table-title">СОСТАВ ГЛАВНОЙ СУДЕЙСКОЙ КОЛЛЕГИИ</h2>
+                <table class="data-table" id="main-referee-table">
+                    <tbody id="main-referee-table-body">
+                        <!-- Данные будут подгружаться через JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Состав рефери и боковых судей -->
+            <div class="table-container">
+                <h2 class="table-title">РЕФЕРИ И БОКОВЫЕ СУДЬИ</h2>
+                <table class="data-table" id="referee-table">
+                    <tbody id="referee-table-body">
+                        <!-- Данные будут подгружаться через JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Состав судейского вспомогательного аппарата -->
+            <div class="table-container">
+                <h2 class="table-title">СУДЕЙСКИЙ ВСПОМОГАТЕЛЬНЫЙ АППАРАТ</h2>
+                <table class="data-table" id="support-table">
+                    <tbody id="support-table-body">
+                        <!-- Данные будут подгружаться через JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Правая часть: кнопка добавить и фильтры -->
+        <div class="right-section">
+            <button class="add-button" id="addBtn">Добавить</button>
+
+            <!-- Поиск по ФИО -->
+<div class="search-wrapper" style="position: relative; width: 264px;">
+    <input type="text" id="searchFio" class="search-input" placeholder="Поиск по ФИО">
+    <div class="search-icon" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px;">
+        <img src="img_musorka/zalupina.svg" alt="Поиск" style="width: 100%; height: 100%; object-fit: contain;">
+    </div>
+</div>
+            
+            <!-- Фильтр по субъектам РФ -->
+            <div class="dropdown">
+                <button class="dropbtn" id="subjectFilterBtn">Субъект РФ</button>
+                <div class="dropdown-content" id="subjectFilter"></div>
+            </div>
+            
+            <!-- Фильтр по федеральным округам -->
+            <div class="dropdown">
+                <button class="dropbtn" id="districtFilterBtn">Федеральный округ</button>
+                <div class="dropdown-content" id="districtFilter"></div>
+            </div>
+            
+            <!-- Фильтр по судейской коллегии -->
+            <div class="dropdown">
+                <button class="dropbtn" id="refereeFilterBtn">Судейская коллегия</button>
+                <div class="dropdown-content" id="refereeFilter"></div>
+            </div>
+            
+            <!-- Фильтр по судейской должности -->
+            <div class="dropdown">
+                <button class="dropbtn" id="positionFilterBtn">Судейская должность</button>
+                <div class="dropdown-content" id="positionFilter"></div>
+            </div>
+            
+            <!-- Фильтр по судейской категории -->
+            <div class="dropdown">
+                <button class="dropbtn" id="categoryFilterBtn">Судейская категория</button>
+                <div class="dropdown-content" id="categoryFilter"></div>
+            </div>
+            
+            <!-- Кнопка сброса всех фильтров -->
+            <button class="reset-filters" id="resetFiltersBtn">Сбросить все фильтры</button>
+        </div>
+    </div>
+
+        <!-- Форма (оверлей по центру) -->
+<div class="form-overlay" id="formOverlay">
+    <div class="form-container">
+        <h3 class="form-title" id="formTitle">НОВАЯ ЗАПИСЬ</h3>
+        
+        <!-- ФИО -->
+        <label class="form-label" for="fio">ФИО:</label>
+        <input type="text" id="fio" class="form-input" placeholder="Иванов Иван Иванович">
+        
+<!-- Дата рождения -->
+<label class="form-label" for="birthdate">Дата рождения:</label>
+<div class="form-input-wrapper">
+    <input type="text" id="birthdate" class="form-input form-input--with-icon" placeholder="дд.мм.гггг" maxlength="10">
+    <div class="form-input-icon form-input-icon--calendar" id="calendarIcon" style="cursor: pointer; pointer-events: auto;">
+        <img src="img_musorka/calendar-pidr.svg" alt="Календарь">
+    </div>
+    <input type="date" id="birthdatePicker" style="position: absolute; top: 0; left: 0; width: 0; height: 0; opacity: 0; pointer-events: none;">
+</div>
+        
+        <!-- Населённый пункт -->
+        <label class="form-label" for="city">Населённый пункт:</label>
+        <input type="text" id="city" class="form-input" placeholder="Например: Москва">
+        
+<!-- Субъект РФ (кастомный) -->
+<label class="form-label">Субъект РФ:</label>
+<div class="custom-select" id="subjectCustomSelect">
+    <div class="custom-select" id="subjectCustomSelect">
+        <div class="custom-select-trigger form-input form-select">
+            <span class="custom-select-text">-- Выберите субъект --</span>
+            <div class="form-input-icon form-input-icon--right">
+                <img src="img_musorka/arrow-down.svg" alt="Стрелка">
+            </div>
+        </div>
+        <div class="custom-select-options" id="subjectOptions"></div>
+    </div>
+</div>
+
+        <!-- Федеральный округ -->
+        <label class="form-label" for="district">Федеральный округ:</label>
+        <div class="form-input-wrapper">
+            <select id="district" class="form-input form-select">
+                <option value="">-- Выберите округ --</option>
+            </select>
+            <div class="form-input-icon form-input-icon--right">
+                <img src="img_musorka/arrow-down.svg" alt="Стрелка">
+            </div>
+        </div>
+        
+        <!-- Судейская коллегия -->
+        <label class="form-label" for="referee">Судейская коллегия:</label>
+        <div class="form-input-wrapper">
+            <select id="referee" class="form-input form-select">
+                <option value="">-- Выберите коллегию --</option>
+                <option value="Главная судейская коллегия">Главная судейская коллегия</option>
+                <option value="Рефери и боковые судьи">Рефери и боковые судьи</option>
+                <option value="Судейский вспомогательный аппарат">Судейский вспомогательный аппарат</option>
+            </select>
+            <div class="form-input-icon form-input-icon--right">
+                <img src="img_musorka/arrow-down.svg" alt="Стрелка">
+            </div>
+        </div>
+        
+        <!-- Судейская должность -->
+        <label class="form-label" for="refereePosition">Судейская должность:</label>
+        <div class="form-input-wrapper">
+            <select id="refereePosition" class="form-input form-select">
+                <option value="">-- Сначала выберите коллегию --</option>
+            </select>
+            <div class="form-input-icon form-input-icon--right">
+                <img src="img_musorka/arrow-down.svg" alt="Стрелка">
+            </div>
+        </div>
+        
+        <!-- Судейская категория -->
+        <label class="form-label" for="refereeCategory">Судейская категория:</label>
+        <div class="form-input-wrapper">
+            <select id="refereeCategory" class="form-input form-select">
+                <option value="">-- Выберите категорию --</option>
+                <option value="МК">МК</option>
+                <option value="ВК">ВК</option>
+                <option value="1 кат.">1 кат.</option>
+                <option value="2 кат.">2 кат.</option>
+                <option value="3 кат.">3 кат.</option>
+            </select>
+            <div class="form-input-icon form-input-icon--right">
+                <img src="img_musorka/arrow-down.svg" alt="Стрелка">
+            </div>
+        </div>
+        
+        <div class="error-message" id="formError">Пожалуйста, заполните все поля</div>
+        
+        <div class="form-actions">
+            <button class="save-btn" id="saveBtn">Сохранить</button>
+            <button class="cancel-btn" id="cancelBtn">Отмена</button>
+        </div>
+    </div>
+</div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="footer__logo">
+                <img src="img_musorka/Горизонтальный_Белый 1.svg" alt="Логотип">
+            </div>
+            <a href="privacy.html" class="footer__privacy">Политика конфиденциальности</a>
+            <a href="https://vk.com/club218839246" target="_blank" class="footer__social">
+            <img src="img_musorka/socials.svg" alt="Соц. сеть">
+            </a>
+        </div>
+    </footer>
+<!-- ОКНО ПОДТВЕРЖДЕНИЯ УДАЛЕНИЯ -->
+<div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+        <p class="confirm-text">ВЫ ТОЧНО<br>ХОТИТЕ УДАЛИТЬ ЗАПИСЬ?</p>
+        <div class="confirm-actions">
+            <button class="confirm-delete-btn" id="confirmDeleteBtn">Удалить</button>
+            <button class="confirm-cancel-btn" id="confirmCancelBtn">Отмена</button>
+        </div>
+    </div>
+</div>
+    <script src="script.js"></script>
+</body>
+</html>

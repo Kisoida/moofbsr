@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация - Федерация бокса</title>
+    <link rel="stylesheet" href="login-style.css">
+</head>
+<body>
+
+    <!-- ========== ОСНОВНАЯ ФОРМА ВХОДА ========== -->
+    <div class="auth-container" id="loginForm">
+        <div class="auth-box">
+            
+            <!-- ЛОГОТИП -->
+            <div class="auth-logo">
+                <img src="img_musorka/Вертикальный_Цвет 1.svg" alt="Логотип">
+            </div>
+
+            <!-- ПОЛЕ ДЛЯ ЛОГИНА -->
+            <input 
+                type="text" 
+                class="auth-input" 
+                id="loginEmail"
+                placeholder="Введите почту"
+            >
+
+            <!-- ПОЛЕ ДЛЯ ПАРОЛЯ С ГЛАЗИКОМ -->
+            <div class="auth-password-wrapper">
+                <input 
+                    type="password" 
+                    class="auth-input auth-input-password" 
+                    id="loginPassword"
+                    placeholder="Введите пароль"
+                >
+                <span class="password-toggle" id="passwordToggle">👁️</span>
+            </div>
+
+            <!-- ССЫЛКА "ЗАБЫЛИ ПАРОЛЬ?" -->
+            <a href="#" class="auth-forgot-link" id="forgotPasswordLink">Забыли пароль?</a>
+
+            <!-- КНОПКА "ВОЙТИ" -->
+            <button class="auth-btn" id="loginBtn">Войти</button>
+
+        </div>
+    </div>
+
+    <!-- ========== ФОРМА ВОССТАНОВЛЕНИЯ ПАРОЛЯ (ИЗНАЧАЛЬНО СКРЫТА) ========== -->
+    <div class="auth-container" id="forgotForm" style="display: none;">
+        <div class="auth-box auth-box-forgot">
+            
+            <!-- ЛОГОТИП -->
+            <div class="auth-logo">
+                <img src="img_musorka/Вертикальный_Цвет 1.svg" alt="Логотип">
+            </div>
+
+            <!-- ПОЛЕ ДЛЯ ПОЧТЫ -->
+            <input 
+                type="text" 
+                class="auth-input" 
+                id="forgotEmail"
+                placeholder="Введите почту"
+            >
+
+            <!-- КНОПКА "ОТПРАВИТЬ" -->
+            <button class="auth-btn" id="forgotBtn">Отправить</button>
+
+        </div>
+    </div>
+
+    <script src="login-script.js"></script>
+</body>
+</html>

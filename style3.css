@@ -1,0 +1,2603 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    max-width: 1600px;
+    margin: 0 auto;
+    background-color: #e0e0e0;
+    position: relative;
+}
+:root {
+/* График №2 */
+--w2-mt: 0px;--w2-mb: 0px;
+/* График №3 */
+--w3-mid-mt: 17px; --w3-mid-mb: 0px;
+--w3-fin-mt: 19px; --w3-fin-mb: 0px;
+/* График №4 */
+--w4-semi1-mt: 11px; --w4-semi1-mb:-14px;
+--w4-semi2-mt: 20px; --w4-semi2-mb: 0px;
+--w4-fin-mt: 39px; --w4-fin-mb: 0px;
+/* График №5 */
+--w5-w1-mt: 9px; --w5-w1-mb: 0px;
+--w5-w2-mt: 11px; --w5-w2-mb: 0px;
+--w5-w3-mt: 25px; --w5-w3-mb: 0px;
+--w5-fin-mt: 38px; --w5-fin-mb: 0px;
+/* График №6 */
+--w6-w1-mt: 23px;
+--w6-w2-mt: 25px;
+--w6-w3-mt: 9px;
+--w6-w4-mt: 59px;
+--w6-fin-mt: 55px;
+/* График №7 */
+--w7-w1-mt: 8px;
+--w7-w2-mt: 24px;
+--w7-w3-mt: 24px;
+--w7-w4-mt: 14px;
+--w7-w5-mt: 68px;
+--w7-fin-mt: 64px;
+/* График №8 */
+--w8-w1-mt: 12px;
+--w8-w2-mt: 24px;
+--w8-w3-mt: 24px;
+--w8-w4-mt: 24px;
+--w8-w5-mt: 38px;
+--w8-w6-mt: 78px;
+--w8-fin-mt: 90px;
+/* График №9 */
+--w9-w1-mt: 26px;
+--w9-w2-mt: 10px;
+--w9-w3-mt: 19px;
+--w9-w4-mt: 18px;
+--w9-w5-mt: 33px;
+--w9-w6-mt: 34px;
+--w9-w7-mt: 71px;
+--w9-fin-mt: 84px;
+/* График №10 — позиции full-participant */
+--f10-top-1: 55px; --f10-top-2: 0px; --f10-top-3: 0px; --f10-top-4: 0px;
+--f10-top-5: 0px; --f10-top-6: 0px; --f10-top-7: 0px; --f10-top-8: 0px;
+--f10-top-9: 0px; --f10-top-10: 0px;
+--f10-bottom-1: 0px; --f10-bottom-2: 0px; --f10-bottom-3: 0px; --f10-bottom-4: 0px;
+--f10-bottom-5: 0px; --f10-bottom-6: 0px; --f10-bottom-7: 0px; --f10-bottom-8: 0px;
+--f10-bottom-9: 0px; --f10-bottom-10: 0px;
+/* График №10 — позиции winner-box */
+--w10-w1-mt: 13px; --w10-w1-mb: 0px;
+--w10-w2-mt: 24px; --w10-w2-mb: 0px;
+--w10-w3-mt: 10px; --w10-w3-mb: 0px;
+--w10-w4-mt: 19px; --w10-w4-mb: 0px;
+--w10-w5-mt: 18px; --w10-w5-mb: 0px;
+--w10-w6-mt: 48px; --w10-w6-mb: 0px;
+--w10-w7-mt: 35px; --w10-w7-mb: 0px;
+--w10-w8-mt: 80px; --w10-w8-mb: 0px;
+--w10-fin-mt: 87px; --w10-fin-mb: 0px;
+/* График №11 — позиции full-participant */
+--f11-top-1: 45px; --f11-top-2: 0px; --f11-top-3: 0px; --f11-top-4: 0px;
+--f11-top-5: 0px; --f11-top-6: 0px; --f11-top-7: 0px; --f11-top-8: 0px;
+--f11-top-9: 0px; --f11-top-10: 0px; --f11-top-11: 0px;
+--f11-bottom-1: 0px; --f11-bottom-2: 0px; --f11-bottom-3: 0px; --f11-bottom-4: 0px;
+--f11-bottom-5: 0px; --f11-bottom-6: 0px; --f11-bottom-7: 0px; --f11-bottom-8: 0px;
+--f11-bottom-9: 0px; --f11-bottom-10: 0px; --f11-bottom-11: 0px;
+/* График №11 — позиции winner-box */
+--w11-w1-mt: 15px; --w11-w1-mb: 0px;
+--w11-w2-mt: 24px; --w11-w2-mb: 0px;
+--w11-w3-mt: 25px; --w11-w3-mb: 0px;
+--w11-w4-mt: 10px; --w11-w4-mb: 0px;
+--w11-w5-mt: 19px; --w11-w5-mb: 0px;
+--w11-w6-mt: 26px; --w11-w6-mb: 0px;
+--w11-w7-mt: 70px; --w11-w7-mb: 0px;
+--w11-w8-mt: 34px; --w11-w8-mb: 0px;
+--w11-w9-mt: 100px; --w11-w9-mb: 0px;
+--w11-fin-mt: 102px; --w11-fin-mb: 0px;   
+/* График №12 — позиции full-participant */
+--f12-top-1: 90px; --f12-top-2: 0px; --f12-top-3: 0px; --f12-top-4: 0px;
+--f12-top-5: 0px; --f12-top-6: 0px; --f12-top-7: 0px; --f12-top-8: 0px;
+--f12-top-9: 0px; --f12-top-10: 0px; --f12-top-11: 0px; --f12-top-12: 0px;
+--f12-bottom-1: 0px; --f12-bottom-2: 0px; --f12-bottom-3: 0px; --f12-bottom-4: 0px;
+--f12-bottom-5: 0px; --f12-bottom-6: 0px; --f12-bottom-7: 0px; --f12-bottom-8: 0px;
+--f12-bottom-9: 0px; --f12-bottom-10: 0px; --f12-bottom-11: 0px; --f12-bottom-12: 0px;
+/* График №12 — позиции winner-box */
+--w12-w1-mt: 11px; --w12-w1-mb: 0px;
+--w12-w2-mt: 25px; --w12-w2-mb: 0px;
+--w12-w3-mt: 25px; --w12-w3-mb: 0px;
+--w12-w4-mt: 23px; --w12-w4-mb: 0px;
+--w12-w5-mt: 10px; --w12-w5-mb: 0px;
+--w12-w6-mt: 20px; --w12-w6-mb: 0px;
+--w12-w7-mt: 45px; --w12-w7-mb: 0px;
+--w12-w8-mt: 75px; --w12-w8-mb: 0px;
+--w12-w9-mt: 35px; --w12-w9-mb: 0px;
+--w12-w10-mt: 122px; --w12-w10-mb: 0px;
+--w12-fin-mt: 111px; --w12-fin-mb: 0px;
+/* График №13 — позиции full-participant */
+--f13-top-1: 70px; --f13-top-2: 0px; --f13-top-3: 0px; --f13-top-4: 0px;
+--f13-top-5: 0px; --f13-top-6: 0px; --f13-top-7: 0px; --f13-top-8: 0px;
+--f13-top-9: 0px; --f13-top-10: 0px; --f13-top-11: 0px; --f13-top-12: 0px;
+--f13-top-13: 0px;
+--f13-bottom-1: 0px; --f13-bottom-2: 0px; --f13-bottom-3: 0px; --f13-bottom-4: 0px;
+--f13-bottom-5: 0px; --f13-bottom-6: 0px; --f13-bottom-7: 0px; --f13-bottom-8: 0px;
+--f13-bottom-9: 0px; --f13-bottom-10: 0px; --f13-bottom-11: 0px; --f13-bottom-12: 0px;
+--f13-bottom-13: 0px;
+/* График №13 — позиции winner-box */
+--w13-w1-mt: 14px; --w13-w1-mb: 0px;
+--w13-w2-mt: 25px; --w13-w2-mb: 0px;
+--w13-w3-mt: 25px; --w13-w3-mb: 0px;
+--w13-w4-mt: 23px; --w13-w4-mb: 0px;
+--w13-w5-mt: 24px; --w13-w5-mb: 0px;
+--w13-w6-mt: 10px; --w13-w6-mb: 0px;
+--w13-w7-mt: 26px; --w13-w7-mb: 0px;
+--w13-w8-mt: 72px; --w13-w8-mb: 0px;
+--w13-w9-mt: 72px; --w13-w9-mb: 0px;
+--w13-w10-mt: 38px; --w13-w10-mb: 0px;
+--w13-w11-mt: 150px; --w13-w11-mb: 0px;
+--w13-fin-mt: 130px; --w13-fin-mb: 0px;
+/* График №14 — позиции full-participant */
+--f14-top-1: 50px; --f14-top-2: 0px; --f14-top-3: 0px; --f14-top-4: 0px;
+--f14-top-5: 0px; --f14-top-6: 0px; --f14-top-7: 0px; --f14-top-8: 0px;
+--f14-top-9: 0px; --f14-top-10: 0px; --f14-top-11: 0px; --f14-top-12: 0px;
+--f14-top-13: 0px; --f14-top-14: 0px;
+--f14-bottom-1: 0px; --f14-bottom-2: 0px; --f14-bottom-3: 0px; --f14-bottom-4: 0px;
+--f14-bottom-5: 0px; --f14-bottom-6: 0px; --f14-bottom-7: 0px; --f14-bottom-8: 0px;
+--f14-bottom-9: 0px; --f14-bottom-10: 0px; --f14-bottom-11: 0px; --f14-bottom-12: 0px;
+--f14-bottom-13: 0px; --f14-bottom-14: 0px;
+/* График №14 — позиции winner-box */
+--w14-w1-mt: 17px; --w14-w1-mb: 0px;
+--w14-w2-mt: 24px; --w14-w2-mb: 0px;
+--w14-w3-mt: 24px; --w14-w3-mb: 0px;
+--w14-w4-mt: 24px; --w14-w4-mb: 0px;
+--w14-w5-mt: 24px; --w14-w5-mb: 0px;
+--w14-w6-mt: 24px; --w14-w6-mb: 0px;
+--w14-w7-mt: 10px; --w14-w7-mb: 0px;
+--w14-w8-mt: 50px; --w14-w8-mb: 0px;
+--w14-w9-mt: 75px; --w14-w9-mb: 0px;
+--w14-w10-mt: 75px; --w14-w10-mb: 0px;
+--w14-w11-mt: 50px; --w14-w11-mb: 0px;
+--w14-w12-mt: 165px; --w14-w12-mb: 0px;
+--w14-fin-mt: 145px; --w14-fin-mb: 0px;
+/* График №15 — позиции full-participant */
+--f15-top-1: 25px; --f15-top-2: 0px; --f15-top-3: 0px; --f15-top-4: 0px;
+--f15-top-5: 0px; --f15-top-6: 0px; --f15-top-7: 0px; --f15-top-8: 0px;
+--f15-top-9: 0px; --f15-top-10: 0px; --f15-top-11: 0px; --f15-top-12: 0px;
+--f15-top-13: 0px; --f15-top-14: 0px; --f15-top-15: 0px;
+--f15-bottom-1: 0px; --f15-bottom-2: 0px; --f15-bottom-3: 0px; --f15-bottom-4: 0px;
+--f15-bottom-5: 0px; --f15-bottom-6: 0px; --f15-bottom-7: 0px; --f15-bottom-8: 0px;
+--f15-bottom-9: 0px; --f15-bottom-10: 0px; --f15-bottom-11: 0px; --f15-bottom-12: 0px;
+--f15-bottom-13: 0px; --f15-bottom-14: 0px; --f15-bottom-15: 0px;
+/* График №15 — позиции winner-box */
+--w15-w1-mt: 14px; --w15-w1-mb: 0px;
+--w15-w2-mt: 24px; --w15-w2-mb: 0px;
+--w15-w3-mt: 24px; --w15-w3-mb: 0px;
+--w15-w4-mt: 24px; --w15-w4-mb: 0px;
+--w15-w5-mt: 24px; --w15-w5-mb: 0px;
+--w15-w6-mt: 24px; --w15-w6-mb: 0px;
+--w15-w7-mt: 24px; --w15-w7-mb: 0px;
+--w15-w8-mt: 20px; --w15-w8-mb: 0px;
+--w15-w9-mt: 67px; --w15-w9-mb: 0px;
+--w15-w10-mt: 77px; --w15-w10-mb: 0px;
+--w15-w11-mt: 75px; --w15-w11-mb: 0px;
+--w15-w12-mt: 65px; --w15-w12-mb: 0px;
+--w15-w13-mt: 180px; --w15-w13-mb: 0px;
+--w15-fin-mt: 165px; --w15-fin-mb: 0px;
+/* График №16 — позиции full-participant */
+--f16-top-1: 0px; --f16-top-2: 0px; --f16-top-3: 0px; --f16-top-4: 0px;
+--f16-top-5: 0px; --f16-top-6: 0px; --f16-top-7: 0px; --f16-top-8: 0px;
+--f16-top-9: 0px; --f16-top-10: 0px; --f16-top-11: 0px; --f16-top-12: 0px;
+--f16-top-13: 0px; --f16-top-14: 0px; --f16-top-15: 0px; --f16-top-16: 0px;
+--f16-bottom-1: 0px; --f16-bottom-2: 0px; --f16-bottom-3: 0px; --f16-bottom-4: 0px;
+--f16-bottom-5: 0px; --f16-bottom-6: 0px; --f16-bottom-7: 0px; --f16-bottom-8: 0px;
+--f16-bottom-9: 0px; --f16-bottom-10: 0px; --f16-bottom-11: 0px; --f16-bottom-12: 0px;
+--f16-bottom-13: 0px; --f16-bottom-14: 0px; --f16-bottom-15: 0px; --f16-bottom-16: 0px;
+/* График №16 — позиции winner-box */
+--w16-w1-mt: 12px; --w16-w1-mb: 0px;
+--w16-w2-mt: 25px; --w16-w2-mb: 0px;
+--w16-w3-mt: 23px; --w16-w3-mb: 0px;
+--w16-w4-mt: 25px; --w16-w4-mb: 0px;
+--w16-w5-mt: 23px; --w16-w5-mb: 0px;
+--w16-w6-mt: 24px; --w16-w6-mb: 0px;
+--w16-w7-mt: 24px; --w16-w7-mb: 0px;
+--w16-w8-mt: 24px; --w16-w8-mb: 0px;
+--w16-w9-mt: 40px; --w16-w9-mb: 0px;
+--w16-w10-mt: 75px; --w16-w10-mb: 0px;
+--w16-w11-mt: 75px; --w16-w11-mb: 0px;
+--w16-w12-mt: 75px; --w16-w12-mb: 0px;
+--w16-w13-mt: 93px; --w16-w13-mb: 0px;
+--w16-w14-mt: 181px; --w16-w14-mb: 0px;
+--w16-fin-mt: 192px; --w16-fin-mb: 0px;
+/* График №17 — позиции full-participant */
+--f17-top-1: 130px; --f17-top-2: 0px; --f17-top-3: 0px; --f17-top-4: 0px;
+--f17-top-5: 0px; --f17-top-6: 0px; --f17-top-7: 0px; --f17-top-8: 0px;
+--f17-top-9: 0px; --f17-top-10: 0px; --f17-top-11: 0px; --f17-top-12: 0px;
+--f17-top-13: 0px; --f17-top-14: 0px; --f17-top-15: 0px; --f17-top-16: 0px;
+--f17-top-17: 0px;
+/* График №17 — позиции winner-box */
+--w17-w1-mt: 15px; --w17-w2-mt: 9px; --w17-w3-mt: 19px; --w17-w4-mt: 19px;
+--w17-w5-mt: 18px; --w17-w6-mt: 17px; --w17-w7-mt: 18px; --w17-w8-mt: 18px;
+--w17-w9-mt: 28px; --w17-w10-mt: 34px; --w17-w11-mt: 63px; --w17-w12-mt: 63px;
+--w17-w13-mt: 67px; --w17-w14-mt: 75px; --w17-w15-mt: 160px; --w17-fin-mt: 170px;
+}
+:root{
+    --b7-height: 370px;
+}
+:root{
+/* График №18 — позиции full-participant */
+ --f18-top-1: 123px;/* --f18-top-2: 0px; --f18-top-3: 0px; --f18-top-4: 0px;
+--f18-top-5: 0px; --f18-top-6: 0px; --f18-top-7: 0px; --f18-top-8: 0px;
+--f18-top-9: 0px; --f18-top-10: 0px; --f18-top-11: 0px; --f18-top-12: 0px;
+--f18-top-13: 0px; --f18-top-14: 0px; --f18-top-15: 0px; --f18-top-16: 0px;
+--f18-top-17: 0px; --f18-top-18: 0px;    */
+/* График №18 — позиции winner-box */
+--w18-w1-mt: 17px; --w18-w2-mt: 25px; --w18-w3-mt: 0px; --w18-w4-mt: 0px;
+--w18-w5-mt: 0px; --w18-w6-mt: 0px; --w18-w7-mt: 0px; --w18-w8-mt: 0px;
+--w18-w9-mt: 0px; --w18-w10-mt: 0px; --w18-w11-mt: 0px; --w18-w12-mt: 0px;
+--w18-w13-mt: 0px; --w18-w14-mt: 0px; --w18-w15-mt: 0px; --w18-w16-mt: 0px;
+--w18-w17-mt: 0px; --w18-w18-mt: 0px; --w18-w19-mt: 0px; --w18-w20-mt: 0px;
+--w18-w21-mt: 0px; --w18-w22-mt: 0px; --w18-fin-mt: 0px;
+}
+/* ========== HEADER ========== */
+.header {
+    width: 100%;
+    height: 80px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #000744;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+.header__inner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 16.82%;
+    padding-right: 16.82%;
+}
+.header__logo {
+    width: 140px;
+    height: 40px;
+    flex-shrink: 0;
+}
+.header__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.header__nav {
+    display: flex;
+    align-items: center;
+    gap: 6.25%;
+    margin-left: 1.97%;
+    flex: 1;
+    justify-content: center;
+}
+.header__link {
+    font-size: 14px;
+    color: #000744;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+}
+.header__link:hover { opacity: 0.7; }
+.header__link--active { font-weight: bold; }
+.header__profile {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    border-radius: 50%;
+    flex: 0 0 40px;
+    cursor: pointer;
+    margin-left: auto;
+}
+.header__profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+/* ========== FOOTER ========== */
+.footer {
+    width: 100%;
+    height: 80px;
+    background-color: #000744;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+}
+.footer__inner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 16.82%;
+    padding-right: 16.82%;
+}
+.footer__logo { width: 140px; height: 40px; flex-shrink: 0; }
+.footer__logo img { width: 100%; height: 100%; object-fit: contain; }
+.footer__privacy {
+    font-size: 14px;
+    color: #FFFFFF;
+    text-decoration: none;
+    white-space: nowrap;
+    flex: 1;
+    text-align: center;
+    transition: opacity 0.2s;
+}
+.footer__privacy:hover { opacity: 0.7; }
+.footer__social {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    border-radius: 50%;
+    flex: 0 0 40px;
+    cursor: pointer;
+    margin-left: auto;
+}
+.footer__social img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+/* ========== ВЕРТИКАЛЬНЫЕ ЛИНИИ ========== */
+body::before {
+    content: '';
+    position: fixed;
+    top: 140px;
+    bottom: 140px;
+    left: calc(50% - 333px);
+    width: 1px;
+    background-color: #000744;
+    z-index: 1;
+    pointer-events: none;
+}
+body::after {
+    content: '';
+    position: fixed;
+    top: 140px;
+    bottom: 140px;
+    left: calc(50% + 333px);
+    width: 1px;
+    background-color: #000744;
+    z-index: 1;
+    pointer-events: none;
+}
+/* ========== НАВИГАЦИЯ СЛЕВА ========== */
+.navigation {
+    position: fixed;
+    top: 140px;
+    left: calc(50% - 333px);
+    transform: translateX(-100%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 3;
+    padding-right: 20px;
+}
+#back-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#back-btn img { width: 100%; height: 100%; object-fit: contain; }
+.nav-btn {
+    padding: 0;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, color 0.2s;
+    background-color: #FFFFFF;
+    color: #000744;
+}
+.nav-btn.active {
+    background-color: #000744;
+    color: #FFFFFF;
+}
+/* Кнопки навигации — единый стиль */
+.nav-btn[data-page="athletes"],
+.nav-btn[data-page="other"],
+.nav-btn[data-page="reglament"],
+.nav-btn[data-page="winners"],
+.nav-btn[data-page="brackets"] {
+    width: 263px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, color 0.2s;
+}
+/* Активная */
+.nav-btn[data-page].active {
+    background-color: #000744;
+    color: #FFFFFF;
+}
+/* Неактивная */
+.nav-btn[data-page]:not(.active) {
+    background-color: #FFFFFF;
+    color: #000744;
+}
+/* ========== КОНТЕНТ МЕЖДУ ЛИНИЯМИ ========== */
+.main-layout {
+    position: relative;
+    z-index: 2;
+    margin-top: 140px;
+    margin-bottom: 140px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+.center-section {
+    width: 626px;
+    margin: 0;
+    max-width: 626px;
+}
+/* ========== ФИЛЬТРЫ СПРАВА ========== */
+.right-section {
+    position: fixed;
+    top: 140px;
+    left: calc(50% + 333px + 40px);
+    width: 264px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 3;
+}
+.add-button {
+    width: 264px;
+    height: 48px;
+    padding: 0;
+    background-color: #00B509;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+.add-button:hover { background-color: #009A07; }
+.search-input {
+    width: 264px;
+    height: 40px;
+    padding: 0 15px;
+    background-color: #FFFFFF;
+    color: #000744;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    font-size: 14px;
+    outline: none;
+    text-align: center;
+    box-sizing: border-box;
+}
+.search-input::placeholder { color: #000744; font-size: 14px; opacity: 1; }
+.dropdown { position: relative; display: inline-block; width: 100%; }
+.dropbtn {
+    width: 264px;
+    height: 40px;
+    padding: 0 15px;
+    background-color: #FFFFFF;
+    color: #000744;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.dropbtn:hover { background-color: #F5F5F5; }
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 280px;
+    max-height: 400px;
+    overflow-y: auto;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000;
+    border-radius: 5px;
+    width: 100%;
+    right: 0;
+}
+.dropdown:hover .dropdown-content { display: block; }
+.dropdown-content a {
+    color: black;
+    padding: 10px 16px 10px 24px;
+    text-decoration: none;
+    display: block;
+    cursor: pointer;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+}
+.dropdown-content a:hover { background-color: #ddd; }
+.reset-filters {
+    width: 264px;
+    height: 40px;
+    padding: 0;
+    background-color: #000744;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;
+}
+.reset-filters:hover { background-color: #1a1a6e; }
+/* ========== ГРУППЫ И КАРТОЧКИ ========== */
+.group-container { display: flex; flex-direction: column; gap: 10px; }
+.group-header {
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; padding: 5px 0; user-select: none;
+}
+.group-header:hover { opacity: 0.8; }
+.group-title {
+    font-size: 14px; font-weight: bold; color: #000744;
+    margin: 0; padding-bottom: 5px; border-bottom: 2px solid #000744; flex: 1;
+}
+.collapse-icon {
+    width: 12px; height: 7px; margin-left: 15px;
+    transition: transform 0.3s ease; display: flex; align-items: center; justify-content: center;
+}
+.collapse-icon img { width: 100%; height: 100%; object-fit: contain; }
+.group-container.collapsed .collapse-icon { transform: rotate(-90deg); }
+.group-container.collapsed .group-entries { display: none; }
+.group-entries { display: flex; flex-direction: column; gap: 20px; min-height: 50px; }
+.athlete-card {
+    display: flex; align-items: center; justify-content: space-between;
+    background-color: #000744; border-radius: 2px; padding: 0 15px;
+    width: 100%; height: 55px; color: #ffffff; font-size: 14px;
+    cursor: pointer; transition: background-color 0.2s; box-sizing: border-box;
+}
+.athlete-card:hover { background-color: #000744cb; }
+.athlete-card .athlete-info { font-weight: 500; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 350px; }
+/* ========== ФОРМА ========== */
+.form-overlay {
+    display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0,0,0,0.5); z-index: 2000;
+    justify-content: center; align-items: center;
+}
+.form-overlay.visible { display: flex; }
+/* Остальные стили формы оставь свои */
+/* ========== СТРАНИЦЫ ========== */
+.page { display: none; flex-direction: column; gap: 30px; }
+.page.active { display: flex; }
+#athletes-page { display: flex; }
+#other-page { display: none; }
+#brackets-page { display: none; }
+.collapse-icon img {
+    transition: transform 0.3s ease;
+}
+.group-container.collapsed .group-entries,
+.subgroup-container.collapsed .group-entries {
+    display: none;
+}
+/* =========================================================== */
+/* ========== ФОРМА (ОВЕРЛЕЙ) ========== */
+/* =========================================================== */
+.form-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+.form-overlay.visible {
+    display: flex;
+}
+.form-container {
+    width: 666px;
+    max-height: 90vh;
+    background-color: #FFFFFF;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    padding: 30px 0px 20px 17px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: visible;
+}
+/* Заголовок */
+.form-title {
+    font-size: 16px;
+    color: #000744;
+    text-align: center;
+    margin: 0 0 19px 0;
+    font-weight: bold;
+}
+/* Лейблы */
+.form-label {
+    font-size: 14px;
+    color: #000744;
+    margin: 0 0 5px 0;
+    display: block;
+    font-weight: normal;
+}
+/* Поля ввода */
+.form-input {
+    width: 626px;
+    height: 37px;
+    padding: 0 15px;
+    background-color: #FFFFFF;
+    color: #000744;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+.form-input::placeholder {
+    color: #000744;
+    opacity: 0.6;
+    font-size: 14px;
+}
+/* Селекты */
+.form-select {
+    appearance: none;
+    padding-right: 35px;
+    cursor: pointer;
+}
+.form-select option {
+    color: #000744;
+}
+/* Кнопки */
+.form-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+.save-btn {
+    width: 142px;
+    height: 37px;
+    padding: 0;
+    background-color: #00B509;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.save-btn:hover {
+    background-color: #009A07;
+}
+.cancel-btn {
+    width: 142px;
+    height: 37px;
+    padding: 0;
+    background-color: #FFFFFF;
+    color: #000744;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cancel-btn:hover {
+    background-color: #F5F5F5;
+}
+/* Ошибка */
+.error-message {
+    color: #f44336;
+    font-size: 13px;
+    text-align: center;
+    display: none;
+    margin-top: 10px;
+}
+/* Кнопка добавления весовой категории */
+.add-weight-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: 10px;
+    padding: 0 5px;
+    color: #00B509;
+}
+.add-weight-btn:hover {
+    color: #009A07;
+}
+.weight-input-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    align-items: center;
+}
+.weight-input-container input {
+    flex: 1;
+    height: 37px;
+    padding: 0 15px;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    font-size: 14px;
+    color: #000744;
+    background-color: #FFFFFF;
+}
+.save-weight-btn {
+    height: 37px;
+    padding: 0 15px;
+    background-color: #00B509;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.save-weight-btn:hover {
+    background-color: #009A07;
+}
+.cancel-weight-btn {
+    height: 37px;
+    padding: 0 15px;
+    background-color: #000744;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.cancel-weight-btn:hover {
+    background-color: #1a1a6e;
+}
+/* =========================================================== */
+/* ========== ОКНО ПОДТВЕРЖДЕНИЯ УДАЛЕНИЯ ========== */
+/* =========================================================== */
+.confirm-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+}
+.confirm-overlay.visible {
+    display: flex;
+}
+.confirm-box {
+    width: 161px;
+    height: 103px;
+    padding: 10px;
+    background-color: #FFFFFF;
+    border: 1px solid #000744;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+.confirm-text {
+    font-size: 10px;
+    color: #000744;
+    margin: 0 0 9px 0;
+    padding: 0;
+    text-align: center;
+    line-height: 1.3;
+}
+.confirm-actions {
+    display: flex;
+    gap: 7px;
+    justify-content: center;
+}
+.confirm-delete-btn {
+    width: 67px;
+    height: 40px;
+    padding: 0;
+    background-color: #00B509;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 2px;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.confirm-delete-btn:hover {
+    background-color: #009A07;
+}
+.confirm-cancel-btn {
+    width: 67px;
+    height: 40px;
+    padding: 0;
+    background-color: #000744;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 2px;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.confirm-cancel-btn:hover {
+    background-color: #1a1a6e;
+}
+.entry-icon {
+    width: 12px;
+    height: 17px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.entry-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+/* =========================================================== */
+/* ========== СТРАНИЦЫ-ЛИСТЫ А4 ========== */
+/* =========================================================== */
+#reglament-page,
+#winners-page,
+#other-page,
+#brackets-page {
+    width: 595px;
+    min-width: 595px;
+    max-width: 595px;
+    min-height: 842px;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    border: 1px solid #999;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+#athletes-page {
+    background-color: transparent;
+    box-shadow: none;
+    border: none;
+    padding: 0 20px;
+}
+/* =========================================================== */
+/* ========== КНОПКИ-ФИЛЬТРЫ РАЗДЕЛОВ 2,4,5 ========== */
+/* =========================================================== */
+.filter-btn {
+    width: 264px;
+    height: 40px;
+    padding: 0;
+    background-color: #FFFFFF;
+    color: #000744;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, color 0.2s;
+}
+.filter-btn:hover {
+    background-color: #F5F5F5;
+}
+/* Активный фильтр (выбран) */
+.filter-btn.active {
+    background-color: #000744;
+    color: #FFFFFF;
+}
+/* Кнопка "Сбросить фильтры" */
+.reset-filters {
+    width: 264px;
+    height: 40px;
+    padding: 0;
+    background-color: #000744;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.reset-filters:hover {
+    background-color: #1a1a6e;
+}
+/* Кнопка-фильтр с выпадающим списком */
+.filter-btn--dropdown {
+    position: relative;
+    justify-content: center;
+}
+.filter-arrow {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 14px;
+    pointer-events: none;
+}
+/* Стрелка белая для активного фильтра */
+.filter-btn--dropdown.active .filter-arrow {
+    content: url(img_musorka/arrow-down-white.svg);
+}
+/* =========================================================== */
+/* ========== ТАБЛИЦА РЕГЛАМЕНТА ========== */
+/* =========================================================== */
+.reglament-table td,
+.reglament-table th {
+    text-align: center;
+    vertical-align: middle;
+}
+.reglament-table td,
+.reglament-table th {
+    text-align: center;
+    vertical-align: middle;
+}
+/* Кнопки сохранения регламента */
+.reglament-save-btn {
+    width: 100px;
+    height: 50px;
+    padding: 0;
+    background-color: #00B509;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.reglament-save-btn:hover {
+    background-color: #009A07;  
+}
+.reglament-cancel-btn {
+    width: 100px;
+    height: 50px;
+    padding: 0;
+    background-color: #FFFFFF;
+    color: #000744;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.reglament-cancel-btn:hover {
+    background-color: #F5F5F5;
+}
+/* Кнопка сохранения регламента — по центру вертикали */
+#reglament-save-btns {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    left: calc(50% + 333px + 40px);
+    width: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 3;
+}
+.footer__social {
+    cursor: pointer;
+}
+/* =========================================================== */
+/* ========== СТИЛИ ДЛЯ ГРАФИКОВ БОЁВ (КОМПАКТНЫЕ) ========== */
+/* =========================================================== */
+.tournament-bracket {
+    font-family: Arial, sans-serif;
+    width: 545px;
+    max-width: 545px;
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+.bracket-title {
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+    margin: 0 0 6px;
+    color: #000744;
+}
+.bracket-container {
+    width: 100%;
+    overflow-x: auto;
+}
+.bracket-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+.bracket-participants-column {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex-shrink: 0;
+}
+.participant-number {
+    font-weight: bold;
+    font-size: 10px;
+    min-width: 16px;
+    color: #000744;
+}
+
+.participant-main {
+    flex: 1;
+}
+
+.participant-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 8px;
+    margin-bottom: 1px;
+    gap: 4px;
+}
+
+.participant-birthdate {
+    color: #666;
+    font-size: 7px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.participant-divider {
+    height: 1px;
+    background: #000;
+    margin: 2px 0;
+}
+
+.participant-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7px;
+    color: #666;
+}
+
+.participant-city,
+.participant-org {
+    font-size: 7px;
+}
+
+.bracket-winner-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-shrink: 0;
+}
+
+.winner-box {
+    text-align: center;
+    border-radius: 1px;
+    background: #fff;
+    cursor: pointer;
+    min-width: 70px;
+    width: 100%;
+    box-sizing: border-box;
+    height: 30px;
+    min-height: 30px;
+    max-height: 30px;
+    overflow: hidden;
+}
+
+.winner-label {
+    font-size: 7px;
+    color: #666;
+    margin-bottom: 1px;
+}
+
+.winner-name {
+    font-size: 9px;
+    font-weight: bold;
+    color: #2e7d32;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #000;
+    margin-bottom: 3px;
+}
+
+.winner-result {
+    font-size: 8px;
+    color: #ff9800;
+    font-weight: bold;
+    padding-top: 2px;
+}
+
+.bracket-participant {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 5px;
+    border: 1px solid #000;
+    border-radius: 1px;
+    background: #fff;
+    min-width: 140px;
+    max-width: 160px;
+}
+
+.participant-winner {
+    background: #e8f5e9;
+    border-color: #4caf50;
+}
+
+.bracket-match-title {
+    font-size: 9px;
+    font-weight: bold;
+    color: #666;
+    margin-bottom: 3px;
+    text-align: center;
+}
+
+.final-winner {
+    display: flex;
+    align-items: center;
+}
+
+.bracket-wrapper {
+    overflow-x: visible;
+    max-width: 100%;
+}
+
+/* Число в заголовке группы */
+.group-count {
+    float: right;
+    font-size: 14px;
+    color: #000744;
+    font-weight: bold;
+}
+/* Линия между двумя участниками (график №2) */
+.final-bracket .bracket-participants-column {
+    position: relative;
+}
+
+.final-bracket .bracket-participants-column::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 52%;
+    width: 1px;
+    height: 53%;
+    background-color: #000;
+    transform: translateY(-50%);
+}
+/* График №3 — вертикальные линии */
+.three-participants-row .full-participants-column {
+    position: relative;
+}
+
+/* Линия между 1-м и 2-м участником */
+.three-participants-row .full-participants-column::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 53%;
+    width: 1px;
+    height: 34%;
+    background-color: #000;
+}
+
+/* Линия между 3-м участником и winner-box в средней колонке */
+.three-participants-row .middle-column {
+    position: relative;
+}
+
+.three-participants-row .middle-column::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 19%;
+    width: 1px;
+    height: 61%;
+    background-color: #000;
+}
+
+/* График №4 — вертикальные линии */
+.four-participants-row .full-participants-column {
+    position: relative;
+}
+
+/* Линия между 1-м и 2-м участником (верхняя) */
+.four-participants-row .full-participants-column::before {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: 12.2%;
+    width: 1px;
+    height: 26.6%;
+    background-color: #000;
+}
+
+/* Линия между 3-м и 4-м участником (нижняя) */
+.four-participants-row .full-participants-column::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: 63.9%;
+    width: 1px;
+    height: 26.5%;
+    background-color: #000;
+}
+
+/* Линия между полуфиналами и финалом */
+.four-participants-row .bracket-winner-column:last-child {
+    position: relative;
+}
+
+.four-participants-row .bracket-winner-column:last-child::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -51%;
+    width: 1px;
+    height: 195%;
+    background-color: #000;
+}
+
+
+
+/* Winner-box второй колонны */
+.ten-participants-row .second-column-ten .winner-wrapper-ten:nth-child(4) { 
+    margin-top: var(--w10-w1-mt, 0px); 
+    margin-bottom: var(--w10-w1-mb, 0px);
+}
+.ten-participants-row .second-column-ten .winner-wrapper-ten:nth-child(5) { 
+    margin-top: var(--w10-w2-mt, 0px); 
+    margin-bottom: var(--w10-w2-mb, 0px);
+}
+
+/* Winner-box третьей колонны */
+.ten-participants-row .third-column-ten .winner-wrapper-ten:nth-child(1) { 
+    margin-top: var(--w10-w3-mt, 0px); 
+    margin-bottom: var(--w10-w3-mb, 0px);
+}
+.ten-participants-row .third-column-ten .winner-wrapper-ten:nth-child(2) { 
+    margin-top: var(--w10-w4-mt, 0px); 
+    margin-bottom: var(--w10-w4-mb, 0px);
+}
+.ten-participants-row .third-column-ten .winner-wrapper-ten:nth-child(3) { 
+    margin-top: var(--w10-w5-mt, 0px); 
+    margin-bottom: var(--w10-w5-mb, 0px);
+}
+.ten-participants-row .third-column-ten .winner-wrapper-ten:nth-child(4) { 
+    margin-top: var(--w10-w6-mt, 0px); 
+    margin-bottom: var(--w10-w6-mb, 0px);
+}
+
+/* Winner-box четвертой колонны */
+.ten-participants-row .fourth-column-ten .winner-wrapper-ten:nth-child(1) { 
+    margin-top: var(--w10-w7-mt, 0px); 
+    margin-bottom: var(--w10-w7-mb, 0px);
+}
+.ten-participants-row .fourth-column-ten .winner-wrapper-ten:nth-child(2) { 
+    margin-top: var(--w10-w8-mt, 0px); 
+    margin-bottom: var(--w10-w8-mb, 0px);
+}
+
+/* Winner-box пятой колонны (финал) */
+.ten-participants-row .fifth-column-ten { 
+    margin-top: var(--w10-fin-mt, 0px); 
+    margin-bottom: var(--w10-fin-mb, 0px);
+}
+
+/* =========================================================== */
+/* ========== ПОЗИЦИОНИРОВАНИЕ .full-participant ПО ВЕРТИКАЛИ ========== */
+/* =========================================================== */
+/* График №2 */
+.final-bracket .full-participant:first-child {
+    margin-top: var(--f2-top-1, 0px);
+    margin-bottom: var(--f2-bottom-1, 0px);
+}
+.final-bracket .full-participant:last-child {
+    margin-top: var(--f2-top-2, 0px);
+    margin-bottom: var(--f2-bottom-2, 0px);
+}
+/* График №3 */
+.three-participants-row .full-participants-column .full-participant:first-child {
+    margin-top: var(--f3-top-1, 0px);
+    margin-bottom: var(--f3-bottom-1, 0px);
+}
+.three-participants-row .full-participants-column .full-participant:last-child {
+    margin-top: var(--f3-top-2, 0px);
+    margin-bottom: var(--f3-bottom-2, 0px);
+}
+.three-participants-row .middle-column .full-participant {
+    margin-top: var(--f3-top-3, 0px);
+    margin-bottom: var(--f3-bottom-3, 0px);
+}
+/* График №4 */
+.four-participants-row .full-participant:nth-child(1) { margin-top: var(--f4-top-1); margin-bottom: var(--f4-bottom-1); }
+.four-participants-row .full-participant:nth-child(2) { margin-top: var(--f4-top-2); margin-bottom: var(--f4-bottom-2); }
+.four-participants-row .full-participant:nth-child(3) { margin-top: var(--f4-top-3); margin-bottom: var(--f4-bottom-3); }
+.four-participants-row .full-participant:nth-child(4) { margin-top: var(--f4-top-4); margin-bottom: var(--f4-bottom-4); }
+/* График №5 */
+.five-participants-row .first-column .full-participant:nth-child(1) { margin-top: var(--f5-top-1); margin-bottom: var(--f5-bottom-1); }
+.five-participants-row .first-column .full-participant:nth-child(2) { margin-top: var(--f5-top-2); margin-bottom: var(--f5-bottom-2); }
+.five-participants-row .second-column .full-participant:nth-child(1) { margin-top: var(--f5-top-3); margin-bottom: var(--f5-bottom-3); }
+.five-participants-row .second-column .full-participant:nth-child(2) { margin-top: var(--f5-top-4); margin-bottom: var(--f5-bottom-4); }
+.five-participants-row .second-column .full-participant:nth-child(3) { margin-top: var(--f5-top-5); margin-bottom: var(--f5-bottom-5); }
+/* График №6 */
+.six-participants-row .first-column-six .full-participant:nth-child(1) { margin-top: var(--f6-top-1); margin-bottom: var(--f6-bottom-1); }
+.six-participants-row .first-column-six .full-participant:nth-child(2) { margin-top: var(--f6-top-2); margin-bottom: var(--f6-bottom-2); }
+.six-participants-row .first-column-six .full-participant:nth-child(3) { margin-top: var(--f6-top-3); margin-bottom: var(--f6-bottom-3); }
+.six-participants-row .first-column-six .full-participant:nth-child(4) { margin-top: var(--f6-top-4); margin-bottom: var(--f6-bottom-4); }
+.six-participants-row .second-column-six .full-participant:nth-child(1) { margin-top: var(--f6-top-5); margin-bottom: var(--f6-bottom-5); }
+.six-participants-row .second-column-six .full-participant:nth-child(2) { margin-top: var(--f6-top-6); margin-bottom: var(--f6-bottom-6); }
+/* График №7 */
+.seven-participants-row .first-column-seven .full-participant:nth-child(1) { margin-top: var(--f7-top-1); margin-bottom: var(--f7-bottom-1); }
+.seven-participants-row .first-column-seven .full-participant:nth-child(2) { margin-top: var(--f7-top-2); margin-bottom: var(--f7-bottom-2); }
+.seven-participants-row .first-column-seven .full-participant:nth-child(3) { margin-top: var(--f7-top-3); margin-bottom: var(--f7-bottom-3); }
+.seven-participants-row .first-column-seven .full-participant:nth-child(4) { margin-top: var(--f7-top-4); margin-bottom: var(--f7-bottom-4); }
+.seven-participants-row .first-column-seven .full-participant:nth-child(5) { margin-top: var(--f7-top-5); margin-bottom: var(--f7-bottom-5); }
+.seven-participants-row .first-column-seven .full-participant:nth-child(6) { margin-top: var(--f7-top-6); margin-bottom: var(--f7-bottom-6); }
+.seven-participants-row .second-column-seven .full-participant { margin-top: var(--f7-top-7); margin-bottom: var(--f7-bottom-7); }
+/* График №8 */
+.eight-participants-row .first-column-eight .full-participant:nth-child(1) { margin-top: var(--f8-top-1); margin-bottom: var(--f8-bottom-1); }
+.eight-participants-row .first-column-eight .full-participant:nth-child(2) { margin-top: var(--f8-top-2); margin-bottom: var(--f8-bottom-2); }
+.eight-participants-row .first-column-eight .full-participant:nth-child(3) { margin-top: var(--f8-top-3); margin-bottom: var(--f8-bottom-3); }
+.eight-participants-row .first-column-eight .full-participant:nth-child(4) { margin-top: var(--f8-top-4); margin-bottom: var(--f8-bottom-4); }
+.eight-participants-row .first-column-eight .full-participant:nth-child(5) { margin-top: var(--f8-top-5); margin-bottom: var(--f8-bottom-5); }
+.eight-participants-row .first-column-eight .full-participant:nth-child(6) { margin-top: var(--f8-top-6); margin-bottom: var(--f8-bottom-6); }
+.eight-participants-row .first-column-eight .full-participant:nth-child(7) { margin-top: var(--f8-top-7); margin-bottom: var(--f8-bottom-7); }
+.eight-participants-row .first-column-eight .full-participant:nth-child(8) { margin-top: var(--f8-top-8); margin-bottom: var(--f8-bottom-8); }
+/* График №9 */
+.nine-participants-row .first-column-nine .full-participant:nth-child(1) { margin-top: var(--f9-top-1); margin-bottom: var(--f9-bottom-1); }
+.nine-participants-row .first-column-nine .full-participant:nth-child(2) { margin-top: var(--f9-top-2); margin-bottom: var(--f9-bottom-2); }
+.nine-participants-row .second-column-nine .full-participant:nth-child(1) { margin-top: var(--f9-top-3); margin-bottom: var(--f9-bottom-3); }
+.nine-participants-row .second-column-nine .full-participant:nth-child(2) { margin-top: var(--f9-top-4); margin-bottom: var(--f9-bottom-4); }
+.nine-participants-row .second-column-nine .full-participant:nth-child(3) { margin-top: var(--f9-top-5); margin-bottom: var(--f9-bottom-5); }
+.nine-participants-row .second-column-nine .full-participant:nth-child(4) { margin-top: var(--f9-top-6); margin-bottom: var(--f9-bottom-6); }
+.nine-participants-row .second-column-nine .full-participant:nth-child(5) { margin-top: var(--f9-top-7); margin-bottom: var(--f9-bottom-7); }
+.nine-participants-row .second-column-nine .full-participant:nth-child(6) { margin-top: var(--f9-top-8); margin-bottom: var(--f9-bottom-8); }
+.nine-participants-row .second-column-nine .full-participant:nth-child(7) { margin-top: var(--f9-top-9); margin-bottom: var(--f9-bottom-9); }
+/* =========================================================== */
+/* ========== ПОЗИЦИОНИРОВАНИЕ WINNER-BOX ПО ВЕРТИКАЛИ ========== */
+/* =========================================================== */
+/* График №2 */
+.final-bracket .final-winner {
+    margin-top: var(--w2-mt, 0px);
+    margin-bottom: var(--w2-mb, 0px);
+}
+/* График №3 */
+.three-participants-row .middle-column .winner-wrapper {
+    margin-top: var(--w3-mid-mt, 0px);
+    margin-bottom: var(--w3-mid-mb, 0px);
+}
+.three-participants-row .final-column {
+    margin-top: var(--w3-fin-mt, 0px);
+    margin-bottom: var(--w3-fin-mb, 0px);
+}
+/* График №4 */
+.four-participants-row .bracket-winner-column:not(.final-column) .winner-box:first-child {
+    margin-top: var(--w4-semi1-mt, 0px);
+    margin-bottom: var(--w4-semi1-mb, 0px);
+}
+.four-participants-row .bracket-winner-column:not(.final-column) .winner-box:last-child {
+    margin-top: var(--w4-semi2-mt, 0px);
+    margin-bottom: var(--w4-semi2-mb, 0px);
+}
+.four-participants-row .final-column {
+    margin-top: var(--w4-fin-mt, 0px);
+    margin-bottom: var(--w4-fin-mb, 0px);
+}
+/* График №5 */
+.five-participants-row .second-column .winner-wrapper {
+    margin-top: var(--w5-w1-mt, 0px);
+    margin-bottom: var(--w5-w1-mb, 0px);
+}
+.five-participants-row .third-column .top-winner {
+    margin-top: var(--w5-w2-mt, 0px);
+    margin-bottom: var(--w5-w2-mb, 0px);
+}
+.five-participants-row .third-column .bottom-winner {
+    margin-top: var(--w5-w3-mt, 0px);
+    margin-bottom: var(--w5-w3-mb, 0px);
+}
+.five-participants-row .final-column {
+    margin-top: var(--w5-fin-mt, 0px);
+    margin-bottom: var(--w5-fin-mb, 0px);
+}
+/* График №6 */
+.six-participants-row .winners-middle-six .winner-wrapper-six:first-child {
+    margin-top: var(--w6-w1-mt, 0px);
+}
+.six-participants-row .winners-middle-six .winner-wrapper-six:last-child {
+    margin-top: var(--w6-w2-mt, 0px);
+}
+.six-participants-row .third-column-six .winner-wrapper-six:first-child {
+    margin-top: var(--w6-w3-mt, 0px);
+}
+.six-participants-row .third-column-six .winner-wrapper-six:last-child {
+    margin-top: var(--w6-w4-mt, 0px);
+}
+.six-participants-row .fourth-column-six {
+    margin-top: var(--w6-fin-mt, 0px);
+}
+/* График №7 */
+.seven-participants-row .winners-seven .winner-wrapper-seven:nth-child(1) { margin-top: var(--w7-w1-mt, 0px); }
+.seven-participants-row .winners-seven .winner-wrapper-seven:nth-child(2) { margin-top: var(--w7-w2-mt, 0px); }
+.seven-participants-row .winners-seven .winner-wrapper-seven:nth-child(3) { margin-top: var(--w7-w3-mt, 0px); }
+.seven-participants-row .third-column-seven .winner-wrapper-seven:first-child { margin-top: var(--w7-w4-mt, 0px); }
+.seven-participants-row .third-column-seven .winner-wrapper-seven:last-child { margin-top: var(--w7-w5-mt, 0px); }
+.seven-participants-row .fourth-column-seven { margin-top: var(--w7-fin-mt, 0px); }
+/* График №8 */
+.eight-participants-row .second-column-eight .winner-wrapper-eight:nth-child(1) { margin-top: var(--w8-w1-mt, 0px); }
+.eight-participants-row .second-column-eight .winner-wrapper-eight:nth-child(2) { margin-top: var(--w8-w2-mt, 0px); }
+.eight-participants-row .second-column-eight .winner-wrapper-eight:nth-child(3) { margin-top: var(--w8-w3-mt, 0px); }
+.eight-participants-row .second-column-eight .winner-wrapper-eight:nth-child(4) { margin-top: var(--w8-w4-mt, 0px); }
+.eight-participants-row .third-column-eight .winner-wrapper-eight:first-child { margin-top: var(--w8-w5-mt, 0px); }
+.eight-participants-row .third-column-eight .winner-wrapper-eight:last-child { margin-top: var(--w8-w6-mt, 0px); }
+.eight-participants-row .fourth-column-eight { margin-top: var(--w8-fin-mt, 0px); }
+/* График №9 */
+.nine-participants-row .second-column-nine .winner-nine-wrapper { margin-top: var(--w9-w1-mt, 0px); }
+.nine-participants-row .third-column-nine .winner-wrapper-nine:nth-child(1) { margin-top: var(--w9-w2-mt, 0px); }
+.nine-participants-row .third-column-nine .winner-wrapper-nine:nth-child(2) { margin-top: var(--w9-w3-mt, 0px); }
+.nine-participants-row .third-column-nine .winner-wrapper-nine:nth-child(3) { margin-top: var(--w9-w4-mt, 0px); }
+.nine-participants-row .third-column-nine .winner-wrapper-nine:nth-child(4) { margin-top: var(--w9-w5-mt, 0px); }
+.nine-participants-row .fourth-column-nine .winner-wrapper-nine:first-child { margin-top: var(--w9-w6-mt, 0px); }
+.nine-participants-row .fourth-column-nine .winner-wrapper-nine:last-child { margin-top: var(--w9-w7-mt, 0px); }
+.nine-participants-row .fifth-column-nine { margin-top: var(--w9-fin-mt, 0px); }
+/* =========================================================== */
+/* ========== ПОЗИЦИОНИРОВАНИЕ ГРАФИКА №10 ========== */
+/* =========================================================== */
+/* Участники первой колонны */
+.ten-participants-row .first-column-ten .full-participant:nth-child(1) { margin-top: var(--f10-top-1); margin-bottom: var(--f10-bottom-1); }
+.ten-participants-row .first-column-ten .full-participant:nth-child(2) { margin-top: var(--f10-top-2); margin-bottom: var(--f10-bottom-2); }
+.ten-participants-row .first-column-ten .full-participant:nth-child(3) { margin-top: var(--f10-top-3); margin-bottom: var(--f10-bottom-3); }
+.ten-participants-row .first-column-ten .full-participant:nth-child(4) { margin-top: var(--f10-top-4); margin-bottom: var(--f10-bottom-4); }
+/* Участники второй колонны */
+.ten-participants-row .second-column-ten .full-participant:nth-child(1) { margin-top: var(--f10-top-5); margin-bottom: var(--f10-bottom-5); }
+.ten-participants-row .second-column-ten .full-participant:nth-child(2) { margin-top: var(--f10-top-6); margin-bottom: var(--f10-bottom-6); }
+.ten-participants-row .second-column-ten .full-participant:nth-child(3) { margin-top: var(--f10-top-7); margin-bottom: var(--f10-bottom-7); }
+.ten-participants-row .second-column-ten .full-participant:nth-child(4) { margin-top: var(--f10-top-8); margin-bottom: var(--f10-bottom-8); }
+.ten-participants-row .second-column-ten .full-participant:nth-child(5) { margin-top: var(--f10-top-9); margin-bottom: var(--f10-bottom-9); }
+.ten-participants-row .second-column-ten .full-participant:nth-child(6) { margin-top: var(--f10-top-10); margin-bottom: var(--f10-bottom-10); }
+/* Участники первой колонны */
+.eleven-participants-row .first-column-eleven .full-participant:nth-child(6) { margin-top: var(--f11-top-1); margin-bottom: var(--f11-bottom-1); }
+.eleven-participants-row .first-column-eleven .full-participant:nth-child(7) { margin-top: var(--f11-top-2); margin-bottom: var(--f11-bottom-2); }
+.eleven-participants-row .first-column-eleven .full-participant:nth-child(8) { margin-top: var(--f11-top-3); margin-bottom: var(--f11-bottom-3); }
+.eleven-participants-row .first-column-eleven .full-participant:nth-child(9) { margin-top: var(--f11-top-4); margin-bottom: var(--f11-bottom-4); }
+.eleven-participants-row .first-column-eleven .full-participant:nth-child(10) { margin-top: var(--f11-top-5); margin-bottom: var(--f11-bottom-5); }
+.eleven-participants-row .first-column-eleven .full-participant:nth-child(11) { margin-top: var(--f11-top-6); margin-bottom: var(--f11-bottom-6); }
+/* Участники второй колонны */
+.eleven-participants-row .second-column-eleven .full-participant:nth-child(4) { margin-top: var(--f11-top-7); margin-bottom: var(--f11-bottom-7); }
+.eleven-participants-row .second-column-eleven .full-participant:nth-child(5) { margin-top: var(--f11-top-8); margin-bottom: var(--f11-bottom-8); }
+.eleven-participants-row .second-column-eleven .full-participant:nth-child(6) { margin-top: var(--f11-top-9); margin-bottom: var(--f11-bottom-9); }
+.eleven-participants-row .second-column-eleven .full-participant:nth-child(7) { margin-top: var(--f11-top-10); margin-bottom: var(--f11-bottom-10); }
+.eleven-participants-row .second-column-eleven .full-participant:nth-child(8) { margin-top: var(--f11-top-11); margin-bottom: var(--f11-bottom-11); }
+/* Winner-box второй колонны */
+.eleven-participants-row .second-column-eleven .winner-wrapper-eleven:nth-child(4) { margin-top: var(--w11-w1-mt); margin-bottom: var(--w11-w1-mb); }
+.eleven-participants-row .second-column-eleven .winner-wrapper-eleven:nth-child(5) { margin-top: var(--w11-w2-mt); margin-bottom: var(--w11-w2-mb); }
+.eleven-participants-row .second-column-eleven .winner-wrapper-eleven:nth-child(6) { margin-top: var(--w11-w3-mt); margin-bottom: var(--w11-w3-mb); }
+/* Winner-box третьей колонны */
+.eleven-participants-row .third-column-eleven .winner-wrapper-eleven:nth-child(1) { margin-top: var(--w11-w4-mt); margin-bottom: var(--w11-w4-mb); }
+.eleven-participants-row .third-column-eleven .winner-wrapper-eleven:nth-child(2) { margin-top: var(--w11-w5-mt); margin-bottom: var(--w11-w5-mb); }
+.eleven-participants-row .third-column-eleven .winner-wrapper-eleven:nth-child(3) { margin-top: var(--w11-w6-mt); margin-bottom: var(--w11-w6-mb); }
+.eleven-participants-row .third-column-eleven .winner-wrapper-eleven:nth-child(4) { margin-top: var(--w11-w7-mt); margin-bottom: var(--w11-w7-mb); }
+/* Winner-box четвертой колонны */
+.eleven-participants-row .fourth-column-eleven .winner-wrapper-eleven:nth-child(1) { margin-top: var(--w11-w8-mt); margin-bottom: var(--w11-w8-mb); }
+.eleven-participants-row .fourth-column-eleven .winner-wrapper-eleven:nth-child(2) { margin-top: var(--w11-w9-mt); margin-bottom: var(--w11-w9-mb); }
+/* Winner-box пятой колонны (финал) */
+.eleven-participants-row .fifth-column-eleven { margin-top: var(--w11-fin-mt); margin-bottom: var(--w11-fin-mb); }
+/* Участники первой колонны */
+.twelve-participants-row .first-column-twelve .full-participant:nth-child(3) { margin-top: var(--f12-top-1); margin-bottom: var(--f12-bottom-1); }
+.twelve-participants-row .first-column-twelve .full-participant:nth-child(4) { margin-top: var(--f12-top-2); margin-bottom: var(--f12-bottom-2); }
+.twelve-participants-row .first-column-twelve .full-participant:nth-child(5) { margin-top: var(--f12-top-3); margin-bottom: var(--f12-bottom-3); }
+.twelve-participants-row .first-column-twelve .full-participant:nth-child(6) { margin-top: var(--f12-top-4); margin-bottom: var(--f12-bottom-4); }
+.twelve-participants-row .first-column-twelve .full-participant:nth-child(7) { margin-top: var(--f12-top-5); margin-bottom: var(--f12-bottom-5); }
+.twelve-participants-row .first-column-twelve .full-participant:nth-child(8) { margin-top: var(--f12-top-6); margin-bottom: var(--f12-bottom-6); }
+.twelve-participants-row .first-column-twelve .full-participant:nth-child(9) { margin-top: var(--f12-top-7); margin-bottom: var(--f12-bottom-7); }
+.twelve-participants-row .first-column-twelve .full-participant:nth-child(10) { margin-top: var(--f12-top-8); margin-bottom: var(--f12-bottom-8); }
+/* Участники второй колонны */
+.twelve-participants-row .second-column-twelve .full-participant:nth-child(4) { margin-top: var(--f12-top-9); margin-bottom: var(--f12-bottom-9); }
+.twelve-participants-row .second-column-twelve .full-participant:nth-child(5) { margin-top: var(--f12-top-10); margin-bottom: var(--f12-bottom-10); }
+.twelve-participants-row .second-column-twelve .full-participant:nth-child(6) { margin-top: var(--f12-top-11); margin-bottom: var(--f12-bottom-11); }
+.twelve-participants-row .second-column-twelve .full-participant:nth-child(7) { margin-top: var(--f12-top-12); margin-bottom: var(--f12-bottom-12); }
+/* Winner-box второй колонны */
+.twelve-participants-row .second-column-twelve .winner-wrapper-twelve:nth-child(4) { margin-top: var(--w12-w1-mt); margin-bottom: var(--w12-w1-mb); }
+.twelve-participants-row .second-column-twelve .winner-wrapper-twelve:nth-child(5) { margin-top: var(--w12-w2-mt); margin-bottom: var(--w12-w2-mb); }
+.twelve-participants-row .second-column-twelve .winner-wrapper-twelve:nth-child(6) { margin-top: var(--w12-w3-mt); margin-bottom: var(--w12-w3-mb); }
+.twelve-participants-row .second-column-twelve .winner-wrapper-twelve:nth-child(7) { margin-top: var(--w12-w4-mt); margin-bottom: var(--w12-w4-mb); }
+/* Winner-box третьей колонны */
+.twelve-participants-row .third-column-twelve .winner-wrapper-twelve:nth-child(1) { margin-top: var(--w12-w5-mt); margin-bottom: var(--w12-w5-mb); }
+.twelve-participants-row .third-column-twelve .winner-wrapper-twelve:nth-child(2) { margin-top: var(--w12-w6-mt); margin-bottom: var(--w12-w6-mb); }
+.twelve-participants-row .third-column-twelve .winner-wrapper-twelve:nth-child(3) { margin-top: var(--w12-w7-mt); margin-bottom: var(--w12-w7-mb); }
+.twelve-participants-row .third-column-twelve .winner-wrapper-twelve:nth-child(4) { margin-top: var(--w12-w8-mt); margin-bottom: var(--w12-w8-mb); }
+/* Winner-box четвертой колонны */
+.twelve-participants-row .fourth-column-twelve .winner-wrapper-twelve:nth-child(1) { margin-top: var(--w12-w9-mt); margin-bottom: var(--w12-w9-mb); }
+.twelve-participants-row .fourth-column-twelve .winner-wrapper-twelve:nth-child(2) { margin-top: var(--w12-w10-mt); margin-bottom: var(--w12-w10-mb); }
+/* Winner-box пятой колонны (финал) */
+.twelve-participants-row .fifth-column-twelve { margin-top: var(--w12-fin-mt); margin-bottom: var(--w12-fin-mb); }
+
+.twelve-participants-row .first-column-twelve,
+.twelve-participants-row .second-column-twelve,
+.twelve-participants-row .third-column-twelve,
+.twelve-participants-row .fourth-column-twelve {
+    position: relative;
+    min-width: 20px;
+}
+/* Участники первой колонны (10 чел, перед ними 4 line) */
+.thirteen-participants-row .first-column-thirteen .full-participant:nth-child(5) { margin-top: var(--f13-top-1); margin-bottom: var(--f13-bottom-1); }
+.thirteen-participants-row .first-column-thirteen .full-participant:nth-child(6) { margin-top: var(--f13-top-2); margin-bottom: var(--f13-bottom-2); }
+.thirteen-participants-row .first-column-thirteen .full-participant:nth-child(7) { margin-top: var(--f13-top-3); margin-bottom: var(--f13-bottom-3); }
+.thirteen-participants-row .first-column-thirteen .full-participant:nth-child(8) { margin-top: var(--f13-top-4); margin-bottom: var(--f13-bottom-4); }
+.thirteen-participants-row .first-column-thirteen .full-participant:nth-child(9) { margin-top: var(--f13-top-5); margin-bottom: var(--f13-bottom-5); }
+.thirteen-participants-row .first-column-thirteen .full-participant:nth-child(10) { margin-top: var(--f13-top-6); margin-bottom: var(--f13-bottom-6); }
+.thirteen-participants-row .first-column-thirteen .full-participant:nth-child(11) { margin-top: var(--f13-top-7); margin-bottom: var(--f13-bottom-7); }
+.thirteen-participants-row .first-column-thirteen .full-participant:nth-child(12) { margin-top: var(--f13-top-8); margin-bottom: var(--f13-bottom-8); }
+.thirteen-participants-row .first-column-thirteen .full-participant:nth-child(13) { margin-top: var(--f13-top-9); margin-bottom: var(--f13-bottom-9); }
+.thirteen-participants-row .first-column-thirteen .full-participant:nth-child(14) { margin-top: var(--f13-top-10); margin-bottom: var(--f13-bottom-10); }
+/* Участники второй колонны (3 чел, перед ними 3 line + participants) */
+.thirteen-participants-row .second-column-thirteen .full-participant:nth-child(5) { margin-top: var(--f13-top-11); margin-bottom: var(--f13-bottom-11); }
+.thirteen-participants-row .second-column-thirteen .full-participant:nth-child(6) { margin-top: var(--f13-top-12); margin-bottom: var(--f13-bottom-12); }
+.thirteen-participants-row .second-column-thirteen .full-participant:nth-child(7) { margin-top: var(--f13-top-13); margin-bottom: var(--f13-bottom-13); }
+/* Winner-box второй колонны (5 шт, идут после 4 line + 3 participants = 7 элементов) */
+.thirteen-participants-row .second-column-thirteen .winner-wrapper-thirteen:nth-child(5) { margin-top: var(--w13-w1-mt); margin-bottom: var(--w13-w1-mb); }
+.thirteen-participants-row .second-column-thirteen .winner-wrapper-thirteen:nth-child(6) { margin-top: var(--w13-w2-mt); margin-bottom: var(--w13-w2-mb); }
+.thirteen-participants-row .second-column-thirteen .winner-wrapper-thirteen:nth-child(7) { margin-top: var(--w13-w3-mt); margin-bottom: var(--w13-w3-mb); }
+.thirteen-participants-row .second-column-thirteen .winner-wrapper-thirteen:nth-child(8) { margin-top: var(--w13-w4-mt); margin-bottom: var(--w13-w4-mb); }
+.thirteen-participants-row .second-column-thirteen .winner-wrapper-thirteen:nth-child(9) { margin-top: var(--w13-w5-mt); margin-bottom: var(--w13-w5-mb); }
+/* Winner-box третьей колонны (4 шт) */
+.thirteen-participants-row .third-column-thirteen .winner-wrapper-thirteen:nth-child(1) { margin-top: var(--w13-w6-mt); margin-bottom: var(--w13-w6-mb); }
+.thirteen-participants-row .third-column-thirteen .winner-wrapper-thirteen:nth-child(2) { margin-top: var(--w13-w7-mt); margin-bottom: var(--w13-w7-mb); }
+.thirteen-participants-row .third-column-thirteen .winner-wrapper-thirteen:nth-child(3) { margin-top: var(--w13-w8-mt); margin-bottom: var(--w13-w8-mb); }
+.thirteen-participants-row .third-column-thirteen .winner-wrapper-thirteen:nth-child(4) { margin-top: var(--w13-w9-mt); margin-bottom: var(--w13-w9-mb); }
+/* Winner-box четвертой колонны (2 шт) */
+.thirteen-participants-row .fourth-column-thirteen .winner-wrapper-thirteen:nth-child(1) { margin-top: var(--w13-w10-mt); margin-bottom: var(--w13-w10-mb); }
+.thirteen-participants-row .fourth-column-thirteen .winner-wrapper-thirteen:nth-child(2) { margin-top: var(--w13-w11-mt); margin-bottom: var(--w13-w11-mb); }
+/* Winner-box пятой колонны (финал) */
+.thirteen-participants-row .fifth-column-thirteen { margin-top: var(--w13-fin-mt); margin-bottom: var(--w13-fin-mb); }
+.thirteen-participants-row .first-column-thirteen,
+.thirteen-participants-row .second-column-thirteen,
+.thirteen-participants-row .third-column-thirteen,
+.thirteen-participants-row .fourth-column-thirteen {
+    position: relative;
+    min-width: 20px;
+}
+/* Участники первой колонны (12 чел, перед ними 5 line) */
+.fourteen-participants-row .first-column-fourteen .full-participant:nth-child(6) { margin-top: var(--f14-top-1); margin-bottom: var(--f14-bottom-1); }
+.fourteen-participants-row .first-column-fourteen .full-participant:nth-child(7) { margin-top: var(--f14-top-2); margin-bottom: var(--f14-bottom-2); }
+.fourteen-participants-row .first-column-fourteen .full-participant:nth-child(8) { margin-top: var(--f14-top-3); margin-bottom: var(--f14-bottom-3); }
+.fourteen-participants-row .first-column-fourteen .full-participant:nth-child(9) { margin-top: var(--f14-top-4); margin-bottom: var(--f14-bottom-4); }
+.fourteen-participants-row .first-column-fourteen .full-participant:nth-child(10) { margin-top: var(--f14-top-5); margin-bottom: var(--f14-bottom-5); }
+.fourteen-participants-row .first-column-fourteen .full-participant:nth-child(11) { margin-top: var(--f14-top-6); margin-bottom: var(--f14-bottom-6); }
+.fourteen-participants-row .first-column-fourteen .full-participant:nth-child(12) { margin-top: var(--f14-top-7); margin-bottom: var(--f14-bottom-7); }
+.fourteen-participants-row .first-column-fourteen .full-participant:nth-child(13) { margin-top: var(--f14-top-8); margin-bottom: var(--f14-bottom-8); }
+.fourteen-participants-row .first-column-fourteen .full-participant:nth-child(14) { margin-top: var(--f14-top-9); margin-bottom: var(--f14-bottom-9); }
+.fourteen-participants-row .first-column-fourteen .full-participant:nth-child(15) { margin-top: var(--f14-top-10); margin-bottom: var(--f14-bottom-10); }
+.fourteen-participants-row .first-column-fourteen .full-participant:nth-child(16) { margin-top: var(--f14-top-11); margin-bottom: var(--f14-bottom-11); }
+.fourteen-participants-row .first-column-fourteen .full-participant:nth-child(17) { margin-top: var(--f14-top-12); margin-bottom: var(--f14-bottom-12); }
+/* Участники второй колонны (2 чел, перед ними 3 line + participants) */
+.fourteen-participants-row .second-column-fourteen .full-participant:nth-child(5) { margin-top: var(--f14-top-13); margin-bottom: var(--f14-bottom-13); }
+.fourteen-participants-row .second-column-fourteen .full-participant:nth-child(6) { margin-top: var(--f14-top-14); margin-bottom: var(--f14-bottom-14); }
+/* Winner-box второй колонны (6 шт, идут после 3 line + participants + 2 участника = 6 элементов) */
+.fourteen-participants-row .second-column-fourteen .winner-wrapper-fourteen:nth-child(5) { margin-top: var(--w14-w1-mt); margin-bottom: var(--w14-w1-mb); }
+.fourteen-participants-row .second-column-fourteen .winner-wrapper-fourteen:nth-child(6) { margin-top: var(--w14-w2-mt); margin-bottom: var(--w14-w2-mb); }
+.fourteen-participants-row .second-column-fourteen .winner-wrapper-fourteen:nth-child(7) { margin-top: var(--w14-w3-mt); margin-bottom: var(--w14-w3-mb); }
+.fourteen-participants-row .second-column-fourteen .winner-wrapper-fourteen:nth-child(8) { margin-top: var(--w14-w4-mt); margin-bottom: var(--w14-w4-mb); }
+.fourteen-participants-row .second-column-fourteen .winner-wrapper-fourteen:nth-child(9) { margin-top: var(--w14-w5-mt); margin-bottom: var(--w14-w5-mb); }
+.fourteen-participants-row .second-column-fourteen .winner-wrapper-fourteen:nth-child(10) { margin-top: var(--w14-w6-mt); margin-bottom: var(--w14-w6-mb); }
+/* Winner-box третьей колонны (4 шт) */
+.fourteen-participants-row .third-column-fourteen .winner-wrapper-fourteen:nth-child(1) { margin-top: var(--w14-w7-mt); margin-bottom: var(--w14-w7-mb); }
+.fourteen-participants-row .third-column-fourteen .winner-wrapper-fourteen:nth-child(2) { margin-top: var(--w14-w8-mt); margin-bottom: var(--w14-w8-mb); }
+.fourteen-participants-row .third-column-fourteen .winner-wrapper-fourteen:nth-child(3) { margin-top: var(--w14-w9-mt); margin-bottom: var(--w14-w9-mb); }
+.fourteen-participants-row .third-column-fourteen .winner-wrapper-fourteen:nth-child(4) { margin-top: var(--w14-w10-mt); margin-bottom: var(--w14-w10-mb); }
+/* Winner-box четвертой колонны (2 шт) */
+.fourteen-participants-row .fourth-column-fourteen .winner-wrapper-fourteen:nth-child(1) { margin-top: var(--w14-w11-mt); margin-bottom: var(--w14-w11-mb); }
+.fourteen-participants-row .fourth-column-fourteen .winner-wrapper-fourteen:nth-child(2) { margin-top: var(--w14-w12-mt); margin-bottom: var(--w14-w12-mb); }
+/* Winner-box пятой колонны (финал) */
+.fourteen-participants-row .fifth-column-fourteen { margin-top: var(--w14-fin-mt); margin-bottom: var(--w14-fin-mb); }
+.fourteen-participants-row .first-column-fourteen,
+.fourteen-participants-row .second-column-fourteen,
+.fourteen-participants-row .third-column-fourteen,
+.fourteen-participants-row .fourth-column-fourteen {
+    position: relative;
+    min-width: 20px;
+}
+/* Участники первой колонны (14 чел, перед ними 6 line) */
+.fifteen-participants-row .first-column-fifteen .full-participant:nth-child(7) { margin-top: var(--f15-top-1); margin-bottom: var(--f15-bottom-1); }
+.fifteen-participants-row .first-column-fifteen .full-participant:nth-child(8) { margin-top: var(--f15-top-2); margin-bottom: var(--f15-bottom-2); }
+.fifteen-participants-row .first-column-fifteen .full-participant:nth-child(9) { margin-top: var(--f15-top-3); margin-bottom: var(--f15-bottom-3); }
+.fifteen-participants-row .first-column-fifteen .full-participant:nth-child(10) { margin-top: var(--f15-top-4); margin-bottom: var(--f15-bottom-4); }
+.fifteen-participants-row .first-column-fifteen .full-participant:nth-child(11) { margin-top: var(--f15-top-5); margin-bottom: var(--f15-bottom-5); }
+.fifteen-participants-row .first-column-fifteen .full-participant:nth-child(12) { margin-top: var(--f15-top-6); margin-bottom: var(--f15-bottom-6); }
+.fifteen-participants-row .first-column-fifteen .full-participant:nth-child(13) { margin-top: var(--f15-top-7); margin-bottom: var(--f15-bottom-7); }
+.fifteen-participants-row .first-column-fifteen .full-participant:nth-child(14) { margin-top: var(--f15-top-8); margin-bottom: var(--f15-bottom-8); }
+.fifteen-participants-row .first-column-fifteen .full-participant:nth-child(15) { margin-top: var(--f15-top-9); margin-bottom: var(--f15-bottom-9); }
+.fifteen-participants-row .first-column-fifteen .full-participant:nth-child(16) { margin-top: var(--f15-top-10); margin-bottom: var(--f15-bottom-10); }
+.fifteen-participants-row .first-column-fifteen .full-participant:nth-child(17) { margin-top: var(--f15-top-11); margin-bottom: var(--f15-bottom-11); }
+.fifteen-participants-row .first-column-fifteen .full-participant:nth-child(18) { margin-top: var(--f15-top-12); margin-bottom: var(--f15-bottom-12); }
+.fifteen-participants-row .first-column-fifteen .full-participant:nth-child(19) { margin-top: var(--f15-top-13); margin-bottom: var(--f15-bottom-13); }
+.fifteen-participants-row .first-column-fifteen .full-participant:nth-child(20) { margin-top: var(--f15-top-14); margin-bottom: var(--f15-bottom-14); }
+/* Участник второй колонны (1 чел, перед ним 3 line + participants) */
+.fifteen-participants-row .second-column-fifteen .full-participant:nth-child(5) { margin-top: var(--f15-top-15); margin-bottom: var(--f15-bottom-15); }
+/* Winner-box второй колонны (7 шт, идут после 3 line + participants + 1 участник = 5 элементов) */
+.fifteen-participants-row .second-column-fifteen .winner-wrapper-fifteen:nth-child(5) { margin-top: var(--w15-w1-mt); margin-bottom: var(--w15-w1-mb); }
+.fifteen-participants-row .second-column-fifteen .winner-wrapper-fifteen:nth-child(6) { margin-top: var(--w15-w2-mt); margin-bottom: var(--w15-w2-mb); }
+.fifteen-participants-row .second-column-fifteen .winner-wrapper-fifteen:nth-child(7) { margin-top: var(--w15-w3-mt); margin-bottom: var(--w15-w3-mb); }
+.fifteen-participants-row .second-column-fifteen .winner-wrapper-fifteen:nth-child(8) { margin-top: var(--w15-w4-mt); margin-bottom: var(--w15-w4-mb); }
+.fifteen-participants-row .second-column-fifteen .winner-wrapper-fifteen:nth-child(9) { margin-top: var(--w15-w5-mt); margin-bottom: var(--w15-w5-mb); }
+.fifteen-participants-row .second-column-fifteen .winner-wrapper-fifteen:nth-child(10) { margin-top: var(--w15-w6-mt); margin-bottom: var(--w15-w6-mb); }
+.fifteen-participants-row .second-column-fifteen .winner-wrapper-fifteen:nth-child(11) { margin-top: var(--w15-w7-mt); margin-bottom: var(--w15-w7-mb); }
+/* Winner-box третьей колонны (4 шт) */
+.fifteen-participants-row .third-column-fifteen .winner-wrapper-fifteen:nth-child(1) { margin-top: var(--w15-w8-mt); margin-bottom: var(--w15-w8-mb); }
+.fifteen-participants-row .third-column-fifteen .winner-wrapper-fifteen:nth-child(2) { margin-top: var(--w15-w9-mt); margin-bottom: var(--w15-w9-mb); }
+.fifteen-participants-row .third-column-fifteen .winner-wrapper-fifteen:nth-child(3) { margin-top: var(--w15-w10-mt); margin-bottom: var(--w15-w10-mb); }
+.fifteen-participants-row .third-column-fifteen .winner-wrapper-fifteen:nth-child(4) { margin-top: var(--w15-w11-mt); margin-bottom: var(--w15-w11-mb); }
+/* Winner-box четвертой колонны (2 шт) */
+.fifteen-participants-row .fourth-column-fifteen .winner-wrapper-fifteen:nth-child(1) { margin-top: var(--w15-w12-mt); margin-bottom: var(--w15-w12-mb); }
+.fifteen-participants-row .fourth-column-fifteen .winner-wrapper-fifteen:nth-child(2) { margin-top: var(--w15-w13-mt); margin-bottom: var(--w15-w13-mb); }
+/* Winner-box пятой колонны (финал) */
+.fifteen-participants-row .fifth-column-fifteen { margin-top: var(--w15-fin-mt); margin-bottom: var(--w15-fin-mb); }
+.fifteen-participants-row .first-column-fifteen,
+.fifteen-participants-row .second-column-fifteen,
+.fifteen-participants-row .third-column-fifteen,
+.fifteen-participants-row .fourth-column-fifteen {
+    position: relative;
+    min-width: 20px;
+}
+/* Колонна 1 — 7 линий */
+.fifteen-participants-row .first-column-fifteen .line-1-1 { position: absolute; right: 0; top: 9.7%; width: 1px; height: 26px; background-color: #000; }
+.fifteen-participants-row .first-column-fifteen .line-1-2 { position: absolute; right: 0; top: 23.2%; width: 1px; height: 26px; background-color: #000; }
+.fifteen-participants-row .first-column-fifteen .line-1-3 { position: absolute; right: 0; top: 36.5%; width: 1px; height: 26px; background-color: #000; }
+.fifteen-participants-row .first-column-fifteen .line-1-4 { position: absolute; right: 0; top: 50%; width: 1px; height: 26px; background-color: #000; }
+.fifteen-participants-row .first-column-fifteen .line-1-5 { position: absolute; right: 0; top: 63.5%; width: 1px; height: 26px; background-color: #000; }
+.fifteen-participants-row .first-column-fifteen .line-1-6 { position: absolute; right: 0; top: 77%; width: 1px; height: 26px; background-color: #000; }
+.fifteen-participants-row .first-column-fifteen::after { content: ''; position: absolute; right: 0; top: 90.5%; width: 1px; height: 25px; background-color: #000; }
+/* Колонна 2 — 4 линии */
+.fifteen-participants-row .second-column-fifteen .line-2-1 { position: absolute; right: 0; top: 3.3%; width: 1px; height: 37px; background-color: #000; }
+.fifteen-participants-row .second-column-fifteen .line-2-2 { position: absolute; right: 0; top: 27.2%; width: 1px; height: 51px; background-color: #000; }
+.fifteen-participants-row .second-column-fifteen .line-2-3 { position: absolute; right: 0; top: 55%; width: 1px; height: 50px; background-color: #000; }
+.fifteen-participants-row .second-column-fifteen::after { content: ''; position: absolute; right: 0; top: 82.5%; width: 1px; height: 51px; background-color: #000; }
+/* Колонна 3 — 2 линии */
+.fifteen-participants-row .third-column-fifteen::before { content: ''; position: absolute; right: 0; top: 9.5%; width: 1px; height: 95px; background-color: #000; }
+.fifteen-participants-row .third-column-fifteen::after { content: ''; position: absolute; right: 0; top: 81.2%; width: 1px; height: 102px; background-color: #000; transform: translateY(-50%); }
+/* Колонна 4 — 1 линия */
+.fifteen-participants-row .fourth-column-fifteen::after { content: ''; position: absolute; right: 0; top: 60.7%; width: 1px; height: 207px; background-color: #000; transform: translateY(-50%); }
+/* Колонна 1 — 6 линий */
+.fourteen-participants-row .first-column-fourteen .line-1-1 { position: absolute; right: 0; top: 17.5%; width: 1px; height: 25px; background-color: #000; }
+.fourteen-participants-row .first-column-fourteen .line-1-2 { position: absolute; right: 0; top: 32%; width: 1px; height: 25px; background-color: #000; }
+.fourteen-participants-row .first-column-fourteen .line-1-3 { position: absolute; right: 0; top: 46.5%; width: 1px; height: 25px; background-color: #000; }
+.fourteen-participants-row .first-column-fourteen .line-1-4 { position: absolute; right: 0; top: 61%; width: 1px; height: 25px; background-color: #000; }
+.fourteen-participants-row .first-column-fourteen .line-1-5 { position: absolute; right: 0; top: 75.5%; width: 1px; height: 25px; background-color: #000; }
+.fourteen-participants-row .first-column-fourteen::after { content: ''; position: absolute; right: 0; top: 90%; width: 1px; height: 25px; background-color: #000; }
+/* Колонна 2 — 4 линии */
+.fourteen-participants-row .second-column-fourteen .line-2-1 { position: absolute; right: 0; top: 3.5%; width: 1px; height: 22px; background-color: #000; }
+.fourteen-participants-row .second-column-fourteen .line-2-2 { position: absolute; right: 0; top: 22%; width: 1px; height: 51px; background-color: #000; }
+.fourteen-participants-row .second-column-fourteen .line-2-3 { position: absolute; right: 0; top: 51.5%; width: 1px; height: 51px; background-color: #000; }
+.fourteen-participants-row .second-column-fourteen::after { content: ''; position: absolute; right: 0; top: 81%; width: 1px; height: 52px; background-color: #000; }
+/* Колонна 3 — 2 линии */
+.fourteen-participants-row .third-column-fourteen::before { content: ''; position: absolute; right: 0; top: 7%; width: 1px; height: 78px; background-color: #000; }
+.fourteen-participants-row .third-column-fourteen::after { content: ''; position: absolute; right: 0; top: 79.5%; width: 1px; height: 102px; background-color: #000; transform: translateY(-50%); }
+/* Колонна 4 — 1 линия */
+.fourteen-participants-row .fourth-column-fourteen::after { content: ''; position: absolute; right: 0; top: 59%; width: 1px; height: 194px; background-color: #000; transform: translateY(-50%); }
+/* Участники первой колонны (16 чел, перед ними 7 line) */
+.sixteen-participants-row .first-column-sixteen .full-participant:nth-child(8) { margin-top: var(--f16-top-1); margin-bottom: var(--f16-bottom-1); }
+.sixteen-participants-row .first-column-sixteen .full-participant:nth-child(9) { margin-top: var(--f16-top-2); margin-bottom: var(--f16-bottom-2); }
+.sixteen-participants-row .first-column-sixteen .full-participant:nth-child(10) { margin-top: var(--f16-top-3); margin-bottom: var(--f16-bottom-3); }
+.sixteen-participants-row .first-column-sixteen .full-participant:nth-child(11) { margin-top: var(--f16-top-4); margin-bottom: var(--f16-bottom-4); }
+.sixteen-participants-row .first-column-sixteen .full-participant:nth-child(12) { margin-top: var(--f16-top-5); margin-bottom: var(--f16-bottom-5); }
+.sixteen-participants-row .first-column-sixteen .full-participant:nth-child(13) { margin-top: var(--f16-top-6); margin-bottom: var(--f16-bottom-6); }
+.sixteen-participants-row .first-column-sixteen .full-participant:nth-child(14) { margin-top: var(--f16-top-7); margin-bottom: var(--f16-bottom-7); }
+.sixteen-participants-row .first-column-sixteen .full-participant:nth-child(15) { margin-top: var(--f16-top-8); margin-bottom: var(--f16-bottom-8); }
+.sixteen-participants-row .first-column-sixteen .full-participant:nth-child(16) { margin-top: var(--f16-top-9); margin-bottom: var(--f16-bottom-9); }
+.sixteen-participants-row .first-column-sixteen .full-participant:nth-child(17) { margin-top: var(--f16-top-10); margin-bottom: var(--f16-bottom-10); }
+.sixteen-participants-row .first-column-sixteen .full-participant:nth-child(18) { margin-top: var(--f16-top-11); margin-bottom: var(--f16-bottom-11); }
+.sixteen-participants-row .first-column-sixteen .full-participant:nth-child(19) { margin-top: var(--f16-top-12); margin-bottom: var(--f16-bottom-12); }
+.sixteen-participants-row .first-column-sixteen .full-participant:nth-child(20) { margin-top: var(--f16-top-13); margin-bottom: var(--f16-bottom-13); }
+.sixteen-participants-row .first-column-sixteen .full-participant:nth-child(21) { margin-top: var(--f16-top-14); margin-bottom: var(--f16-bottom-14); }
+.sixteen-participants-row .first-column-sixteen .full-participant:nth-child(22) { margin-top: var(--f16-top-15); margin-bottom: var(--f16-bottom-15); }
+.sixteen-participants-row .first-column-sixteen .full-participant:nth-child(23) { margin-top: var(--f16-top-16); margin-bottom: var(--f16-bottom-16); }
+/* Winner-box второй колонны (8 шт) */
+.sixteen-participants-row .second-column-sixteen .winner-wrapper-sixteen:nth-child(3) { margin-top: var(--w16-w1-mt); margin-bottom: var(--w16-w1-mb); }
+.sixteen-participants-row .second-column-sixteen .winner-wrapper-sixteen:nth-child(4) { margin-top: var(--w16-w2-mt); margin-bottom: var(--w16-w2-mb); }
+.sixteen-participants-row .second-column-sixteen .winner-wrapper-sixteen:nth-child(5) { margin-top: var(--w16-w3-mt); margin-bottom: var(--w16-w3-mb); }
+.sixteen-participants-row .second-column-sixteen .winner-wrapper-sixteen:nth-child(6) { margin-top: var(--w16-w4-mt); margin-bottom: var(--w16-w4-mb); }
+.sixteen-participants-row .second-column-sixteen .winner-wrapper-sixteen:nth-child(7) { margin-top: var(--w16-w5-mt); margin-bottom: var(--w16-w5-mb); }
+.sixteen-participants-row .second-column-sixteen .winner-wrapper-sixteen:nth-child(8) { margin-top: var(--w16-w6-mt); margin-bottom: var(--w16-w6-mb); }
+.sixteen-participants-row .second-column-sixteen .winner-wrapper-sixteen:nth-child(9) { margin-top: var(--w16-w7-mt); margin-bottom: var(--w16-w7-mb); }
+.sixteen-participants-row .second-column-sixteen .winner-wrapper-sixteen:nth-child(10) { margin-top: var(--w16-w8-mt); margin-bottom: var(--w16-w8-mb); }
+/* Winner-box третьей колонны (4 шт) */
+.sixteen-participants-row .third-column-sixteen .winner-wrapper-sixteen:nth-child(1) { margin-top: var(--w16-w9-mt); margin-bottom: var(--w16-w9-mb); }
+.sixteen-participants-row .third-column-sixteen .winner-wrapper-sixteen:nth-child(2) { margin-top: var(--w16-w10-mt); margin-bottom: var(--w16-w10-mb); }
+.sixteen-participants-row .third-column-sixteen .winner-wrapper-sixteen:nth-child(3) { margin-top: var(--w16-w11-mt); margin-bottom: var(--w16-w11-mb); }
+.sixteen-participants-row .third-column-sixteen .winner-wrapper-sixteen:nth-child(4) { margin-top: var(--w16-w12-mt); margin-bottom: var(--w16-w12-mb); }
+/* Winner-box четвертой колонны (2 шт) */
+.sixteen-participants-row .fourth-column-sixteen .winner-wrapper-sixteen:nth-child(1) { margin-top: var(--w16-w13-mt); margin-bottom: var(--w16-w13-mb); }
+.sixteen-participants-row .fourth-column-sixteen .winner-wrapper-sixteen:nth-child(2) { margin-top: var(--w16-w14-mt); margin-bottom: var(--w16-w14-mb); }
+/* Winner-box пятой колонны (финал) */
+.sixteen-participants-row .fifth-column-sixteen { margin-top: var(--w16-fin-mt); margin-bottom: var(--w16-fin-mb); }
+.sixteen-participants-row .first-column-sixteen,
+.sixteen-participants-row .second-column-sixteen,
+.sixteen-participants-row .third-column-sixteen,
+.sixteen-participants-row .fourth-column-sixteen {
+    position: relative;
+    min-width: 20px;
+}
+/* Колонна 1 — 8 линий */
+.sixteen-participants-row .first-column-sixteen .line-1-1 { position: absolute; right: 0; top: 3%; width: 1px; height: 26px; background-color: #000; }
+.sixteen-participants-row .first-column-sixteen .line-1-2 { position: absolute; right: 0; top: 15.5%; width: 1px; height: 26px; background-color: #000; }
+.sixteen-participants-row .first-column-sixteen .line-1-3 { position: absolute; right: 0; top: 28.2%; width: 1px; height: 25px; background-color: #000; }
+.sixteen-participants-row .first-column-sixteen .line-1-4 { position: absolute; right: 0; top: 41%; width: 1px; height: 25px; background-color: #000; }
+.sixteen-participants-row .first-column-sixteen .line-1-5 { position: absolute; right: 0; top: 53.5%; width: 1px; height: 26px; background-color: #000; }
+.sixteen-participants-row .first-column-sixteen .line-1-6 { position: absolute; right: 0; top: 66%; width: 1px; height: 26px; background-color: #000; }
+.sixteen-participants-row .first-column-sixteen .line-1-7 { position: absolute; right: 0; top: 78.5%; width: 1px; height: 26px; background-color: #000; }
+.sixteen-participants-row .first-column-sixteen::after { content: ''; position: absolute; right: 0; top: 91%; width: 1px; height: 26px; background-color: #000; }
+/* Колонна 2 — 4 линии */
+.sixteen-participants-row .second-column-sixteen::before { content: ''; position: absolute; right: 0; top: 6.5%; width: 1px; height: 51px; background-color: #000; }
+.sixteen-participants-row .second-column-sixteen .line-2-2 { position: absolute; right: 0; top: 32%; width: 1px; height: 52px; background-color: #000; }
+.sixteen-participants-row .second-column-sixteen .line-2-3 { position: absolute; right: 0; top: 58%; width: 1px; height: 50px; background-color: #000; }
+.sixteen-participants-row .second-column-sixteen::after { content: ''; position: absolute; right: 0; top: 83.5%; width: 1px; height: 51px; background-color: #000; }
+/* Колонна 3 — 2 линии */
+.sixteen-participants-row .third-column-sixteen::before { content: ''; position: absolute; right: 0; top: 14.2%; width: 1px; height: 102px; background-color: #000; }
+.sixteen-participants-row .third-column-sixteen::after { content: ''; position: absolute; right: 0; top: 82.5%; width: 1px; height: 102px; background-color: #000; transform: translateY(-50%); }
+/* Колонна 4 — 1 линия */
+.sixteen-participants-row .fourth-column-sixteen::after { content: ''; position: absolute; right: 0; top: 64%; width: 1px; height: 208px; background-color: #000; transform: translateY(-50%); }
+/* Участники первой колонны (2 чел, нет line перед ними) */
+.seventeen-participants-row .first-column-seventeen .full-participant:nth-child(16) { margin-top: var(--f17-top-1); }
+.seventeen-participants-row .first-column-seventeen .full-participant:nth-child(17) { margin-top: var(--f17-top-2); }
+/* Участники второй колонны (15 чел, перед ними 7 line, participants на 8 месте) */
+.seventeen-participants-row .second-column-seventeen .full-participant:nth-child(8) { margin-top: var(--f17-top-3); }
+.seventeen-participants-row .second-column-seventeen .full-participant:nth-child(9) { margin-top: var(--f17-top-4); }
+.seventeen-participants-row .second-column-seventeen .full-participant:nth-child(10) { margin-top: var(--f17-top-5); }
+.seventeen-participants-row .second-column-seventeen .full-participant:nth-child(11) { margin-top: var(--f17-top-6); }
+.seventeen-participants-row .second-column-seventeen .full-participant:nth-child(12) { margin-top: var(--f17-top-7); }
+.seventeen-participants-row .second-column-seventeen .full-participant:nth-child(13) { margin-top: var(--f17-top-8); }
+.seventeen-participants-row .second-column-seventeen .full-participant:nth-child(14) { margin-top: var(--f17-top-9); }
+.seventeen-participants-row .second-column-seventeen .full-participant:nth-child(15) { margin-top: var(--f17-top-10); }
+.seventeen-participants-row .second-column-seventeen .full-participant:nth-child(16) { margin-top: var(--f17-top-11); }
+.seventeen-participants-row .second-column-seventeen .full-participant:nth-child(17) { margin-top: var(--f17-top-12); }
+.seventeen-participants-row .second-column-seventeen .full-participant:nth-child(18) { margin-top: var(--f17-top-13); }
+.seventeen-participants-row .second-column-seventeen .full-participant:nth-child(19) { margin-top: var(--f17-top-14); }
+.seventeen-participants-row .second-column-seventeen .full-participant:nth-child(20) { margin-top: var(--f17-top-15); }
+.seventeen-participants-row .second-column-seventeen .full-participant:nth-child(21) { margin-top: var(--f17-top-16); }
+.seventeen-participants-row .second-column-seventeen .full-participant:nth-child(22) { margin-top: var(--f17-top-17); }
+/* Winner-box второй колонны (1 шт, после 7 line + 15 участников = 22 элемента) */
+.seventeen-participants-row .second-column-seventeen .winner-wrapper-seventeen:nth-child(9) { margin-top: var(--w17-w1-mt); }
+/* Winner-box третьей колонны (8 шт, 7 line + 1 winner = первые 8 детей, потом 8 winner) */
+.seventeen-participants-row .third-column-seventeen .winner-wrapper-seventeen:nth-child(3) { margin-top: var(--w17-w2-mt); }
+.seventeen-participants-row .third-column-seventeen .winner-wrapper-seventeen:nth-child(4) { margin-top: var(--w17-w3-mt); }
+.seventeen-participants-row .third-column-seventeen .winner-wrapper-seventeen:nth-child(5) { margin-top: var(--w17-w4-mt); }
+.seventeen-participants-row .third-column-seventeen .winner-wrapper-seventeen:nth-child(6) { margin-top: var(--w17-w5-mt); }
+.seventeen-participants-row .third-column-seventeen .winner-wrapper-seventeen:nth-child(7) { margin-top: var(--w17-w6-mt); }
+.seventeen-participants-row .third-column-seventeen .winner-wrapper-seventeen:nth-child(8) { margin-top: var(--w17-w7-mt); }
+.seventeen-participants-row .third-column-seventeen .winner-wrapper-seventeen:nth-child(9) { margin-top: var(--w17-w8-mt); }
+.seventeen-participants-row .third-column-seventeen .winner-wrapper-seventeen:nth-child(10) { margin-top: var(--w17-w9-mt); }
+/* Winner-box четвертой колонны (4 шт) */
+.seventeen-participants-row .fourth-column-seventeen .winner-wrapper-seventeen:nth-child(1) { margin-top: var(--w17-w10-mt); }
+.seventeen-participants-row .fourth-column-seventeen .winner-wrapper-seventeen:nth-child(2) { margin-top: var(--w17-w11-mt); }
+.seventeen-participants-row .fourth-column-seventeen .winner-wrapper-seventeen:nth-child(3) { margin-top: var(--w17-w12-mt); }
+.seventeen-participants-row .fourth-column-seventeen .winner-wrapper-seventeen:nth-child(4) { margin-top: var(--w17-w13-mt); }
+/* Winner-box пятой колонны (2 шт) */
+.seventeen-participants-row .fifth-column-seventeen .winner-wrapper-seventeen:nth-child(1) { margin-top: var(--w17-w14-mt); }
+.seventeen-participants-row .fifth-column-seventeen .winner-wrapper-seventeen:nth-child(2) { margin-top: var(--w17-w15-mt); }
+/* Winner-box шестой колонны (финал) */
+.seventeen-participants-row .sixth-column-seventeen { margin-top: var(--w17-fin-mt); }
+.seventeen-participants-row .first-column-seventeen,
+.seventeen-participants-row .second-column-seventeen,
+.seventeen-participants-row .third-column-seventeen,
+.seventeen-participants-row .fourth-column-seventeen,
+.seventeen-participants-row .fifth-column-seventeen {
+    position: relative;
+    min-width: 20px;
+}
+/* Колонна 1 — 1 линия */
+.seventeen-participants-row .first-column-seventeen::after {content: ''; position: absolute; right: 0; top: 91%; width: 1px; height: 24px; background-color: #000;z-index: 3;}
+/* Колонна 2 — 8 линий */
+.seventeen-participants-row .second-column-seventeen .line-2-1 { position: absolute; right: 0; top: 2.5%; width: 1px; height: 16px; background-color: #000; }
+.seventeen-participants-row .second-column-seventeen .line-2-2 { position: absolute; right: 0; top: 9%; width: 1px; height: 16px; background-color: #000; }
+.seventeen-participants-row .second-column-seventeen .line-2-3 { position: absolute; right: 0; top: 27%; width: 1px; height: 22px; background-color: #000; }
+.seventeen-participants-row .second-column-seventeen .line-2-4 { position: absolute; right: 0; top: 38.7%; width: 1px; height: 22px; background-color: #000; }
+.seventeen-participants-row .second-column-seventeen .line-2-5 { position: absolute; right: 0; top: 50.5%; width: 1px; height: 23px; background-color: #000; }
+.seventeen-participants-row .second-column-seventeen .line-2-6 { position: absolute; right: 0; top: 62.5%; width: 1px; height: 22px; background-color: #000; }
+.seventeen-participants-row .second-column-seventeen .line-2-7 { position: absolute; right: 0; top: 74.5%; width: 1px; height: 22px; background-color: #000; }
+.seventeen-participants-row .second-column-seventeen::after { content: ''; position: absolute; right: 0; top: 86%; width: 1px; height: 39px; background-color: #000; }
+/* Колонна 3 — 4 линии */
+.seventeen-participants-row .third-column-seventeen::before { content: ''; position: absolute; right: 0; top: 6%; width: 1px; height: 46px; background-color: #000; }
+.seventeen-participants-row .third-column-seventeen .line-3-2 { position: absolute; right: 0; top: 31.5%; width: 1px; height: 45px; background-color: #000; }
+.seventeen-participants-row .third-column-seventeen .line-3-3 { position: absolute; right: 0; top: 56%; width: 1px; height: 45px; background-color: #000; }
+.seventeen-participants-row .third-column-seventeen::after { content: ''; position: absolute; right: 0; top: 81%; width: 1px; height: 54px; background-color: #000; }
+/* Колонна 4 — 2 линии */
+.seventeen-participants-row .fourth-column-seventeen::before { content: ''; position: absolute; right: 0; top: 14%; width: 1px; height: 90px; background-color: #000; }
+.seventeen-participants-row .fourth-column-seventeen::after { content: ''; position: absolute; right: 0; top: 81.6%; width: 1px; height: 94px; background-color: #000; transform: translateY(-50%); }
+/* Колонна 5 — 1 линия */
+.seventeen-participants-row .fifth-column-seventeen::after { content: ''; position: absolute; right: 0; top: 63%; width: 1px; height: 187px; background-color: #000; transform: translateY(-50%); }
+/* Участники первой колонны (4 чел, нет line перед ними) */
+.eighteen-participants-row .first-column-eighteen .full-participant:nth-child(15) { margin-top: var(--f18-top-1); }
+.eighteen-participants-row .first-column-eighteen .full-participant:nth-child(16) { margin-top: var(--f18-top-2); }
+.eighteen-participants-row .first-column-eighteen .full-participant:nth-child(17) { margin-top: var(--f18-top-3); }
+.eighteen-participants-row .first-column-eighteen .full-participant:nth-child(18) { margin-top: var(--f18-top-4); }
+/* Участники второй колонны (14 чел, перед ними 7 line + participants) */
+.eighteen-participants-row .second-column-eighteen .full-participant:nth-child(9) { margin-top: var(--f18-top-5); }
+.eighteen-participants-row .second-column-eighteen .full-participant:nth-child(10) { margin-top: var(--f18-top-6); }
+.eighteen-participants-row .second-column-eighteen .full-participant:nth-child(11) { margin-top: var(--f18-top-7); }
+.eighteen-participants-row .second-column-eighteen .full-participant:nth-child(12) { margin-top: var(--f18-top-8); }
+.eighteen-participants-row .second-column-eighteen .full-participant:nth-child(13) { margin-top: var(--f18-top-9); }
+.eighteen-participants-row .second-column-eighteen .full-participant:nth-child(14) { margin-top: var(--f18-top-10); }
+.eighteen-participants-row .second-column-eighteen .full-participant:nth-child(15) { margin-top: var(--f18-top-11); }
+.eighteen-participants-row .second-column-eighteen .full-participant:nth-child(16) { margin-top: var(--f18-top-12); }
+.eighteen-participants-row .second-column-eighteen .full-participant:nth-child(17) { margin-top: var(--f18-top-13); }
+.eighteen-participants-row .second-column-eighteen .full-participant:nth-child(18) { margin-top: var(--f18-top-14); }
+.eighteen-participants-row .second-column-eighteen .full-participant:nth-child(19) { margin-top: var(--f18-top-15); }
+.eighteen-participants-row .second-column-eighteen .full-participant:nth-child(20) { margin-top: var(--f18-top-16); }
+.eighteen-participants-row .second-column-eighteen .full-participant:nth-child(21) { margin-top: var(--f18-top-17); }
+.eighteen-participants-row .second-column-eighteen .full-participant:nth-child(22) { margin-top: var(--f18-top-18); }
+/* Winner-box второй колонны (2 шт, после 7 line + participants + 14 участников = 22 элемента) */
+.eighteen-participants-row .second-column-eighteen .winner-wrapper-eighteen:nth-child(9) { margin-top: var(--w18-w1-mt); }
+.eighteen-participants-row .second-column-eighteen .winner-wrapper-eighteen:nth-child(10) { margin-top: var(--w18-w2-mt); }
+/* Winner-box третьей колонны (7 шт, после 6 line) */
+.eighteen-participants-row .third-column-eighteen .winner-wrapper-eighteen:nth-child(7) { margin-top: var(--w18-w3-mt); }
+.eighteen-participants-row .third-column-eighteen .winner-wrapper-eighteen:nth-child(8) { margin-top: var(--w18-w4-mt); }
+.eighteen-participants-row .third-column-eighteen .winner-wrapper-eighteen:nth-child(9) { margin-top: var(--w18-w5-mt); }
+.eighteen-participants-row .third-column-eighteen .winner-wrapper-eighteen:nth-child(10) { margin-top: var(--w18-w6-mt); }
+.eighteen-participants-row .third-column-eighteen .winner-wrapper-eighteen:nth-child(11) { margin-top: var(--w18-w7-mt); }
+.eighteen-participants-row .third-column-eighteen .winner-wrapper-eighteen:nth-child(12) { margin-top: var(--w18-w8-mt); }
+.eighteen-participants-row .third-column-eighteen .winner-wrapper-eighteen:nth-child(13) { margin-top: var(--w18-w9-mt); }
+/* Winner-box четвертой колонны (4 шт) */
+.eighteen-participants-row .fourth-column-eighteen .winner-wrapper-eighteen:nth-child(1) { margin-top: var(--w18-w10-mt); }
+.eighteen-participants-row .fourth-column-eighteen .winner-wrapper-eighteen:nth-child(2) { margin-top: var(--w18-w11-mt); }
+.eighteen-participants-row .fourth-column-eighteen .winner-wrapper-eighteen:nth-child(3) { margin-top: var(--w18-w12-mt); }
+.eighteen-participants-row .fourth-column-eighteen .winner-wrapper-eighteen:nth-child(4) { margin-top: var(--w18-w13-mt); }
+/* Winner-box пятой колонны (2 шт) */
+.eighteen-participants-row .fifth-column-eighteen .winner-wrapper-eighteen:nth-child(1) { margin-top: var(--w18-w14-mt); }
+.eighteen-participants-row .fifth-column-eighteen .winner-wrapper-eighteen:nth-child(2) { margin-top: var(--w18-w15-mt); }
+/* Winner-box шестой колонны (финал) */
+.eighteen-participants-row .sixth-column-eighteen { margin-top: var(--w18-fin-mt); }
+.eighteen-participants-row .first-column-eighteen,
+.eighteen-participants-row .second-column-eighteen,
+.eighteen-participants-row .third-column-eighteen,
+.eighteen-participants-row .fourth-column-eighteen,
+.eighteen-participants-row .fifth-column-eighteen {
+    position: relative;
+    min-width: 20px;
+}
+/* Колонна 1 — 2 линии */
+.eighteen-participants-row .first-column-eighteen::after {content: ''; position: absolute; right: 0; top: 79.2%; width: 1px; height: 26px; background-color: #000; z-index: 3;}
+.eighteen-participants-row .first-column-eighteen::before {content: ''; position: absolute; right: 0; top: 91.5%; width: 1px; height: 26px; background-color: #000; z-index: 3;}
+/* Колонна 2 — 8 линий */
+.eighteen-participants-row .second-column-eighteen .line-2-1 { position: absolute; right: 0; top: 3%; width: 1px; height: 22px; background-color: #000; }
+.eighteen-participants-row .second-column-eighteen .line-2-2 { position: absolute; right: 0; top: 14%; width: 1px; height: 22px; background-color: #000; }
+.eighteen-participants-row .second-column-eighteen .line-2-3 { position: absolute; right: 0; top: 25%; width: 1px; height: 22px; background-color: #000; }
+.eighteen-participants-row .second-column-eighteen .line-2-4 { position: absolute; right: 0; top: 35.7%; width: 1px; height: 22px; background-color: #000; }
+.eighteen-participants-row .second-column-eighteen .line-2-5 { position: absolute; right: 0; top: 46.7%; width: 1px; height: 23px; background-color: #000; }
+.eighteen-participants-row .second-column-eighteen .line-2-6 { position: absolute; right: 0; top: 57.5%; width: 1px; height: 23px; background-color: #000; }
+.eighteen-participants-row .second-column-eighteen .line-2-7 { position: absolute; right: 0; top: 68.7%; width: 1px; height: 22px; background-color: #000; }
+.eighteen-participants-row .second-column-eighteen::after { content: ''; position: absolute; right: 0; top: 83%; width: 1px; height: 54px; background-color: #000; }
+/* Колонна 3 — 4 линии */
+.eighteen-participants-row .third-column-eighteen::before { content: ''; position: absolute; right: 0; top: 3%; width: 1px; height: 22px; background-color: #000; }
+.eighteen-participants-row .third-column-eighteen .line-3-2 { position: absolute; right: 0; top: 14%; width: 1px; height: 22px; background-color: #000; }
+.eighteen-participants-row .third-column-eighteen .line-3-3 { position: absolute; right: 0; top: 25%; width: 1px; height: 22px; background-color: #000; }
+.eighteen-participants-row .third-column-eighteen::after { content: ''; position: absolute; right: 0; top: 36%; width: 1px; height: 22px; background-color: #000; }
+/* Колонна 4 — 2 линии */
+.eighteen-participants-row .fourth-column-eighteen::before { content: ''; position: absolute; right: 0; top: 5%; width: 1px; height: 38px; background-color: #000; }
+.eighteen-participants-row .fourth-column-eighteen::after { content: ''; position: absolute; right: 0; top: 53%; width: 1px; height: 52px; background-color: #000; transform: translateY(-50%); }
+/* Колонна 5 — 1 линия */
+.eighteen-participants-row .fifth-column-eighteen::after { content: ''; position: absolute; right: 0; top: 53%; width: 1px; height: 80px; background-color: #000; transform: translateY(-50%); }
+/* Наложение второй колонны */
+.eighteen-participants-row .second-column-eighteen {
+    margin-left: -47px;
+    z-index: 2;
+}
+
+
+
+
+
+
+
+
+/* Колонна 1 — 5 линий */
+.thirteen-participants-row .first-column-thirteen .line-1-1 {
+    position: absolute; right: 0; top: 25.5%; width: 1px; height: 26px; background-color: #000;
+}
+.thirteen-participants-row .first-column-thirteen .line-1-2 {
+    position: absolute; right: 0; top: 41%; width: 1px; height: 26px; background-color: #000;
+}
+.thirteen-participants-row .first-column-thirteen .line-1-3 {
+    position: absolute; right: 0; top: 57%; width: 1px; height: 26px; background-color: #000;
+}
+.thirteen-participants-row .first-column-thirteen .line-1-4 {
+    position: absolute; right: 0; top: 73%; width: 1px; height: 25px; background-color: #000;
+}
+.thirteen-participants-row .first-column-thirteen::after {
+    content: '';
+    position: absolute; right: 0; top: 89%; width: 1px; height: 25px; background-color: #000;
+}
+/* Колонна 2 — 4 линии */
+.thirteen-participants-row .second-column-thirteen .line-2-1 {
+    position: absolute; right: 0; top: 4%; width: 1px; height: 22px; background-color: #000;
+}
+.thirteen-participants-row .second-column-thirteen .line-2-2 {
+    position: absolute; right: 0; top: 18%; width: 1px; height: 38px; background-color: #000;
+}
+.thirteen-participants-row .second-column-thirteen .line-2-3 {
+    position: absolute; right: 0; top: 46.5%; width: 1px; height: 53px; background-color: #000;
+}
+.thirteen-participants-row .second-column-thirteen::after {
+    content: '';
+    position: absolute; right: 0; top: 79%; width: 1px; height: 51px; background-color: #000;
+}
+/* Колонна 3 — 2 линии */
+.thirteen-participants-row .third-column-thirteen::before {
+    content: ''; position: absolute; right: 0; top: 8%; width: 1px; height: 54px; background-color: #000;
+}
+.thirteen-participants-row .third-column-thirteen::after {
+    content: ''; position: absolute; right: 0; top: 78%; width: 1px; height: 99px; background-color: #000; transform: translateY(-50%);
+}
+/* Колонна 4 — 1 линия */
+.thirteen-participants-row .fourth-column-thirteen::after {
+    content: ''; position: absolute; right: 0; top: 57.8%; width: 1px; height: 177px; background-color: #000; transform: translateY(-50%);
+}
+/* Колонна 1 — 4 линии */
+.twelve-participants-row .first-column-twelve::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 35%;
+    width: 1px;
+    height: 25px;
+    background-color: #000;
+}
+.twelve-participants-row .first-column-twelve::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 87.5%;
+    width: 1px;
+    height: 26px;
+    background-color: #000;
+}
+.twelve-participants-row .first-column-twelve .line-1-mid1 {
+    position: absolute;
+    right: 0;
+    top: 52.5%;
+    width: 1px;
+    height: 25px;
+    background-color: #000;
+}
+.twelve-participants-row .first-column-twelve .line-1-mid2 {
+    position: absolute;
+    right: 0;
+    top: 70%;
+    width: 1px;
+    height: 25px;
+    background-color: #000;
+}
+/* Колонна 2 — 4 линии */
+.twelve-participants-row .second-column-twelve::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 4.2%;
+    width: 1px;
+    height: 23px;
+    background-color: #000;
+}
+.twelve-participants-row .second-column-twelve::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 77%;
+    width: 1px;
+    height: 51px;
+    background-color: #000;
+}
+.twelve-participants-row .second-column-twelve .line-2-mid1 {
+    position: absolute;
+    right: 0;
+    top: 20%;
+    width: 1px;
+    height: 23px;
+    background-color: #000;
+}
+.twelve-participants-row .second-column-twelve .line-2-mid2 {
+    position: absolute;
+    right: 0;
+    top: 40.5%;
+    width: 1px;
+    height: 52px;
+    background-color: #000;
+}
+/* Колонна 3 — 2 линии */
+.twelve-participants-row .third-column-twelve::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 9%;
+    width: 1px;
+    height: 46px;
+    background-color: #000;
+}
+.twelve-participants-row .third-column-twelve::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 75%;
+    width: 1px;
+    height: 102px;
+    background-color: #000;
+    transform: translateY(-50%);
+}
+/* Колонна 4 — 1 линия */
+.twelve-participants-row .fourth-column-twelve::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 58%;
+    width: 1px;
+    height: 149px;
+    background-color: #000;
+    transform: translateY(-50%);
+}
+/* График №5 — вертикальные линии ///////////////////////////////////////*/
+/* Между 1-й и 2-й колонной */
+.five-participants-row .first-column::after { content: ''; position: absolute; right: 0; top: 81%; width: 1px; height: 23px; background-color: #000; transform: translateY(-50%);}
+/* Между 2-й и 3-й колонной (верхняя) */
+.five-participants-row .second-column::before { content: ''; position: absolute; right: 0; top: 12%; width: 1px; height: 23px; background-color: #000;}
+/* Между 2-й и 3-й колонной (нижняя) */
+.five-participants-row .second-column::after {content: ''; position: absolute; right: 0; top: 54%; width: 1px; height: 33px; background-color: #000;}
+/* Между 3-й и 4-й колонной */
+.five-participants-row .third-column::after {content: ''; position: absolute; right: 0; top: 54%; width: 1px; height: 54px; background-color: #000; transform: translateY(-50%);}   
+.five-participants-row .first-column,
+.five-participants-row .second-column,
+.five-participants-row .third-column {
+    position: relative;
+    min-width: 1px;
+}
+.full-participant {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    border-radius: 1px;
+    background: #fff;
+    white-space: nowrap;
+}
+.participant-main {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+.participant-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 8px;
+    margin-bottom: 1px;
+    gap: 4px;
+    white-space: nowrap;
+}
+.participant-name {
+    font-weight: 600;
+    color: #000744;
+    font-size: 9px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.participant-birthdate {
+    color: #666;
+    font-size: 7px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.participant-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7px;
+    color: #666;
+    white-space: nowrap;
+}
+.participant-city,
+.participant-org {
+    font-size: 7px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/* График №6 — вертикальные линии ///////////////////////////////////////*/
+.six-participants-row .first-column-six,
+.six-participants-row .second-column-six,
+.six-participants-row .third-column-six {
+    position: relative;
+    min-width: 20px;
+}
+/* Колонна 1 — 2 линии */
+.six-participants-row .first-column-six::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 44%;
+    width: 1px;
+    height: 26px;
+    background-color: #000;
+}
+.six-participants-row .first-column-six::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 77%;
+    width: 1px;
+    height: 26px;
+    background-color: #000;
+}
+/* Колонна 2 — 2 линии */
+.six-participants-row .second-column-six::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 8%;
+    width: 1px;
+    height: 24px;
+    background-color: #000;
+}
+.six-participants-row .second-column-six::after {content: '';position: absolute;right: 0;top: 53%;width: 1px;height: 54px;background-color: #000;}
+/* Колонна 3 — 1 линия */
+.six-participants-row .third-column-six::after {content: ''; position: absolute; right: 0; top: 52%; width: 1px; height: 87px; background-color: #000; transform: translateY(-50%);}
+.seven-participants-row {
+    min-height: var(--b7-height, 230px);
+}
+.filter-btn--dropdown.active .filter-arrow {
+    content: url('/img_musorka/arrow-down-white.svg');
+}
+/* График №7 — вертикальные линии ///////////////////////////////////////*/
+.seven-participants-row .first-column-seven,
+.seven-participants-row .second-column-seven,
+.seven-participants-row .third-column-seven {
+    position: relative;
+    min-width: 20px;
+}
+/* Колонна 1 — 3 линии */
+.seven-participants-row .first-column-seven::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 3.5%;
+    width: 1px;
+    height: 26px;
+    background-color: #000000;
+}
+.seven-participants-row .first-column-seven::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 18%;
+    width: 1px;
+    height: 26px;
+    background-color: #000000;
+}
+.seven-participants-row .first-column-seven .line-3 {
+    position: absolute;
+    right: 0;
+    top: 33%;
+    width: 1px;
+    height: 26px;
+    background-color: #000000;
+}
+/* Колонна 2 — 2 линии */
+.seven-participants-row .second-column-seven::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 8%;
+    width: 1px;
+    height: 32px;
+    background-color: #000;
+}
+.seven-participants-row .second-column-seven::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 59.5%;
+    width: 1px;
+    height: 52px;
+    background-color: #000;
+}
+/* Колонна 3 — 1 линия */
+.seven-participants-row .third-column-seven::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 55%;
+    width: 1px;
+    height: 96px;
+    background-color: #000;
+    transform: translateY(-50%);
+}
+.eight-participants-row .first-column-eight {
+    align-self: flex-start;
+    margin-top: 0;
+    padding-top: 0;
+}
+/* =========================================================== */
+/* ========== ГРАФИК №9 — ВЕРТИКАЛЬНЫЕ ЛИНИИ ========== */
+/* =========================================================== */
+.nine-participants-row .first-column-nine,
+.nine-participants-row .second-column-nine,
+.nine-participants-row .third-column-nine,
+.nine-participants-row .fourth-column-nine {
+    position: relative;
+    min-width: 20px;
+}
+/* Колонна 1 — 1 линия (между участниками 1-2) */
+.nine-participants-row .first-column-nine::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 84%;
+    width: 1px;
+    height: 26px;
+    background-color: #000;
+}
+/* Колонна 2 — 4 линии */
+/* Линия между участниками 3 и 4 (верхняя) */
+.nine-participants-row .second-column-nine::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 6%;
+    width: 1px;
+    height: 23px;
+    background-color: #000;
+}
+/* Линия между участниками 4 и 5 */
+.nine-participants-row .second-column-nine .line-2-1 {
+    position: absolute;
+    right: 0;
+    top: 27%;
+    width: 1px;
+    height: 24px;
+    background-color: #000;
+}
+/* Линия между участниками 5 и 6 */
+.nine-participants-row .second-column-nine .line-2-2 {
+    position: absolute;
+    right: 0;
+    top: 49%;
+    width: 1px;
+    height: 23px;
+    background-color: #000;
+}
+/* Линия между участниками 6 и 7 (нижняя) */
+.nine-participants-row .second-column-nine::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 70%;
+    width: 1px;
+    height: 50px;
+    background-color: #000;
+}
+/* Колонна 3 — 2 линии */
+/* Верхняя линия (между победителями первых двух пар 3-й колонны) */
+.nine-participants-row .third-column-nine::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 12%;
+    width: 1px;
+    height: 48px;
+    background-color: #000;
+}
+/* Нижняя линия (между победителями нижних пар 3-й колонны) */
+.nine-participants-row .third-column-nine::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 60.5%;
+    width: 1px;
+    height: 61px;
+    background-color: #000;
+}
+/* Колонна 4 — 1 линия (финальная) */
+.nine-participants-row .fourth-column-nine::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 60.5%;
+    width: 1px;
+    height: 99px;
+    background-color: #000;
+    transform: translateY(-50%);
+}
+/* =========================================================== */
+/* ========== ГРАФИК №10 — ВЕРТИКАЛЬНЫЕ ЛИНИИ ========== */
+/* =========================================================== */
+.ten-participants-row .first-column-ten,
+.ten-participants-row .second-column-ten,
+.ten-participants-row .third-column-ten,
+.ten-participants-row .fourth-column-ten {
+    position: relative;
+    min-width: 20px;
+}
+/* Колонна 1 — 1 линия (между участниками 1-2 и 3-4) */
+.ten-participants-row .first-column-ten::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 63%;
+    width: 1px;
+    height: 27px;
+    background-color: #000;
+}
+.ten-participants-row .first-column-ten::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 84.5%;
+    width: 1px;
+    height: 27px;
+    background-color: #000;
+}
+/* Колонна 2 — 3 линии */
+.ten-participants-row .second-column-ten::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 5.5%;
+    width: 1px;
+    height: 24px;
+    background-color: #000;
+}
+.ten-participants-row .second-column-ten::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 45%;
+    width: 1px;
+    height: 23px;
+    background-color: #000;
+}
+.ten-participants-row .second-column-ten .line-2-mid {
+    position: absolute;
+    right: 0;
+    top: 25%;
+    width: 1px;
+    height: 24px;
+    background-color: #000;
+}
+/* Колонна 3 — 2 линии */
+.ten-participants-row .third-column-ten::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 11.5%;
+    width: 1px;
+    height: 46px;
+    background-color: #000;
+}
+.ten-participants-row .third-column-ten::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 74.5%;
+    width: 1px;
+    height: 75px;
+    background-color: #000;
+    transform: translateY(-50%);
+}
+/* Колонна 4 — 1 линия (финальная) */
+.ten-participants-row .fourth-column-ten::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 60%;
+    width: 1px;
+    height: 108px;
+    background-color: #000;
+    transform: translateY(-50%);
+}
+.ten-participants-row .second-column-ten .line-2-mid2 {
+    position: absolute;
+    right: 0;
+    top: 71.5%;
+    width: 1px;
+    height: 51px;
+    background-color: #000000;
+}
+.eleven-participants-row .first-column-eleven,
+.eleven-participants-row .second-column-eleven,
+.eleven-participants-row .third-column-eleven,
+.eleven-participants-row .fourth-column-eleven {
+    position: relative;
+    min-width: 20px;
+}
+/* Колонна 1 — 3 линии */
+.eleven-participants-row .first-column-eleven::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 67.5%;
+    width: 1px;
+    height: 25px;
+    background-color: #000;
+}
+.eleven-participants-row .first-column-eleven::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 86.5%;
+    width: 1px;
+    height: 25px;
+    background-color: #000;
+}
+.eleven-participants-row .first-column-eleven .line-1-mid {
+    position: absolute;
+    right: 0;
+    top: 47.9%;
+    width: 1px;
+    height: 26px;
+    background-color: #000;
+}
+/* Колонна 2 — 4 линии */
+.eleven-participants-row .second-column-eleven::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 4.5%;
+    width: 1px;
+    height: 23px;
+    background-color: #000;
+}
+.eleven-participants-row .second-column-eleven .line-2-mid {
+    position: absolute;
+    right: 0;
+    top: 21.9%;
+    width: 1px;
+    height: 24px;
+    background-color: #000;
+}
+.eleven-participants-row .second-column-eleven .line-2-mid2 {
+    position: absolute;
+    right: 0;
+    top: 40%;
+    width: 1px;
+    height: 37px;
+    background-color: #000;
+}
+.eleven-participants-row .second-column-eleven::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 74.5%;
+    width: 1px;
+    height: 52px;
+    background-color: #000;
+}
+/* Колонна 3 — 2 линии */
+.eleven-participants-row .third-column-eleven::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 10%;
+    width: 1px;
+    height: 46px;
+    background-color: #000;
+}
+.eleven-participants-row .third-column-eleven::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 73.2%;
+    width: 1px;
+    height: 96px;
+    background-color: #000;
+    transform: translateY(-50%);
+}
+/* Колонна 4 — 1 линия */
+.eleven-participants-row .fourth-column-eleven::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 58.5%;
+    width: 1px;
+    height: 128px;
+    background-color: #000;
+    transform: translateY(-50%);
+}
+.eight-participants-row .first-column-eight,
+.eight-participants-row .second-column-eight,
+.eight-participants-row .third-column-eight {
+    position: relative;
+    min-width: 20px;
+}
+/* Колонна 1 — 4 линии */
+.eight-participants-row .first-column-eight::before {
+    content: '';
+    position: absolute; right: 0; top: 6%; width: 1px; height: 26px; background-color: #000;
+}
+.eight-participants-row .first-column-eight .line-1-2 {
+    position: absolute; right: 0; top: 31.5%; width: 1px; height: 26px; background-color: #000;
+}
+.eight-participants-row .first-column-eight .line-1-3 {
+    position: absolute; right: 0; top: 57%; width: 1px; height: 26px; background-color: #000;
+}
+.eight-participants-row .first-column-eight::after {
+    content: '';
+    position: absolute; right: 0; top: 82.5%; width: 1px; height: 26px; background-color: #000;
+}
+/* Колонна 2 — 2 линии */
+.eight-participants-row .second-column-eight::before {
+    content: '';
+    position: absolute; right: 0; top: 13%; width: 1px; height: 52px; background-color: #000;
+}
+.eight-participants-row .second-column-eight::after {
+    content: '';
+    position: absolute; right: 0; top: 79.5%; width: 1px; height: 52px; background-color: #000; transform: translateY(-50%);
+}
+/* Колонна 3 — 1 линия */
+.eight-participants-row .third-column-eight::after {
+    content: '';
+    position: absolute; right: 0; top: 61%; width: 1px; height: 105px; background-color: #000; transform: translateY(-50%);
+}
+/* Вторая колонна наезжает на первую */
+.seventeen-participants-row .second-column-seventeen {
+    margin-left: -47px;
+    z-index: 2;
+}
+/* Выпадающий список внутри кнопки-фильтра */
+.filter-btn--dropdown {
+    position: relative;
+}
+.filter-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #000744;
+    border-radius: 2px;
+    z-index: 10;
+    max-height: 200px;
+    overflow-y: auto;
+}
+.filter-dropdown.visible {
+    display: block;
+}
+.filter-dropdown a {
+    display: block;
+    padding: 8px 15px;
+    color: #000744;
+    text-decoration: none;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+}
+.filter-dropdown a:hover {
+    background: #f5f5f5;
+}
+.winners-middle-six {
+    width: 100%;
+}
+.winners-seven,
+.top-participants-six,
+.winners-middle-six,
+.participant-seven-wrapper {
+    width: 100%;
+}
+.five-participants-row .winner-wrapper {
+    width: 100%;
+}

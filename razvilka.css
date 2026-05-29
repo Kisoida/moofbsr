@@ -1,0 +1,283 @@
+/* =========================================================== */
+/* ========== СТРАНИЦА РАЗВИЛКИ — СТИЛИ ========== */
+/* =========================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F5F5F5;     /* ← ЦВЕТ ФОНА */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =========================================================== */
+/* ========== HEADER ========== */
+/* =========================================================== */
+
+.header {
+    width: 100%;
+    height: 80px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #000744;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.header__inner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 16.82%;          /* ← 323px от левого края */
+    padding-right: 16.82%;         /* ← 323px от правого края */
+}
+
+.header__logo {
+    width: 140px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.header__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.header__nav {
+    display: flex;
+    align-items: center;
+    gap: 6.25%;
+    margin-left: 1.97%;
+    flex: 1;
+    justify-content: center;
+}
+
+.header__link {
+    font-size: 14px;
+    color: #000744;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+}
+
+.header__link:hover {
+    opacity: 0.7;
+}
+
+.header__link--active {
+    font-weight: bold;
+}
+
+.header__profile {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    border-radius: 50%;
+    flex: 0 0 40px;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.header__profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* =========================================================== */
+/* ========== ОСНОВНОЙ КОНТЕНТ ========== */
+/* =========================================================== */
+
+.main-content {
+    position: relative;
+    margin-top: 80px;
+    flex: 1;
+    padding-left: 16.82%;
+    padding-right: 16.82%;
+    padding-top: 60px;
+    padding-bottom: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================================== */
+/* ========== ОБЁРТКА ДЛЯ ЛИНИЙ И КНОПОК ========== */
+/* =========================================================== */
+
+.choice-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Левая вертикальная линия */
+.choice-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 67px;                     /* ← ВЫСОТА ЗАГОЛОВКА (24px) + ОТСТУП (20px) */
+    bottom: 0;                     /* ← ДО НИЗА КНОПКИ "СПОРТСМЕНЫ" */
+    left: 0;
+    width: 1px;
+    background-color: #000744;
+    z-index: 1;
+}
+
+/* Правая вертикальная линия */
+.choice-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 67px;                     /* ← ВЫСОТА ЗАГОЛОВКА (24px) + ОТСТУП (20px) */
+    bottom: 0;                     /* ← ДО НИЗА КНОПКИ "СПОРТСМЕНЫ" */
+    right: 0;
+    width: 1px;
+    background-color: #000744;
+    z-index: 1;
+}
+
+/* =========================================================== */
+/* ========== КНОПКИ ВЫБОРА ========== */
+/* =========================================================== */
+
+.choice-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 626px;                  /* ← 666px - 40px отступов */
+    padding: 0 20px;               /* ← ОТСТУПЫ ОТ ЛИНИЙ */
+    z-index: 2;
+}
+
+.choice-title {
+    font-size: 24px;
+    color: #000744;
+    margin: 0 0 20px 0;
+    text-align: center;
+    font-weight: normal;
+}
+
+.choice-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 59px;
+    background-color: #000744;
+    color: #FFFFFF;
+    text-decoration: none;
+    border: none;
+    border-radius: 2px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.choice-btn:hover {
+    background-color: #1A1A6E;
+}
+
+/* =========================================================== */
+/* ========== FOOTER ========== */
+/* =========================================================== */
+
+.footer {
+    width: 100%;
+    height: 80px;
+    background-color: #000744;
+    display: flex;
+    align-items: center;
+}
+
+.footer__inner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 16.82%;
+    padding-right: 16.82%;
+}
+
+.footer__logo {
+    width: 140px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.footer__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.footer__privacy {
+    font-size: 14px;
+    color: #FFFFFF;
+    text-decoration: none;
+    white-space: nowrap;
+    flex: 1;
+    text-align: center;
+    transition: opacity 0.2s;
+}
+
+.footer__privacy:hover {
+    opacity: 0.7;
+}
+
+.footer__social {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    border-radius: 50%;
+    flex: 0 0 40px;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.footer__social img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+/* =========================================================== */
+/* ========== ЗАГОЛОВОК ========== */
+/* =========================================================== */
+
+.choice-title {
+    font-size: 24px;               /* ← РАЗМЕР ТЕКСТА */
+    color: #000744;                /* ← ЦВЕТ ТЕКСТА */
+    margin: 0 0 20px 0;            /* ← ОТСТУП СНИЗУ 20px */
+    text-align: center;            /* ← ПО ЦЕНТРУ */
+    font-weight: normal;
+}
+
+
+.back-btn {
+    position: absolute;
+    left: calc(50% - 333px - 103px); /* ← ЛЕВАЯ ЛИНИЯ - 40px */
+    top: 50%;                      /* ← ЦЕНТР ПО ВЕРТИКАЛИ */
+    transform: translateY(-93%);   /* ← ТОЧНОЕ ЦЕНТРИРОВАНИЕ */
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.footer__social {
+    cursor: pointer;
+}
